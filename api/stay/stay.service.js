@@ -29,7 +29,8 @@ async function query(filterBy = { txt: '' }) {
 			stayCursor.skip(filterBy.pageIdx * PAGE_SIZE).limit(PAGE_SIZE)
 		}
 
-		const stays = stayCursor.toArray()
+		const stays = await stayCursor.toArray()
+
 		return stays
 	} catch (err) {
 		logger.error('cannot find stays', err)
