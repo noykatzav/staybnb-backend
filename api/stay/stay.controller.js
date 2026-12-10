@@ -47,7 +47,6 @@ export async function addStay(req, res) {
         host: loggedinUser,
         loc: body.loc,
         reviews: [],
-        likedByUsers: [],
         blockedDates: [],
     }
 	
@@ -62,16 +61,14 @@ export async function addStay(req, res) {
 }
 
 export async function updateStay(req, res) {
-	const { loggedinUser, body: stay } = req
-    const { _id: userId, isAdmin } = loggedinUser
-
-    if(!isAdmin && stay.host._id !== userId) {
-        res.status(403).send('Not your stay...')
-        return
-    }
+    const { stay } = req
 
 	try {
-		const updatedStay = await stayService.update(stay)
+		const updatedStay = await stayService.update({
+            ...stay,
+            ...req.body,
+        })
+
 		res.json(updatedStay)
 	} catch (err) {
 		logger.error('Failed to update stay', err)

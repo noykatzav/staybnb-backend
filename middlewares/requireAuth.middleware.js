@@ -25,3 +25,25 @@ export function requireAdmin(req, res, next) {
 	}
 	next()
 }
+
+export async function requireHost(req, res, next) {
+	const { loggedinUser } = req
+    const { isAdmin, _id: userId } = loggedinUser    
+	
+	// Admins are allowed
+	if (isAdmin) return next() 
+
+    try {
+        const stay = await stayService.getById(req.params.id)
+
+        if (!stay) return res.status(404).send('Stay not found')
+
+        if (stay.host._id.toString() !== userId.toString()) {
+            return res.status(403).send('Not authorized to update this stay')
+        }
+
+        next()
+    } catch (err) {
+        next(err)
+    }
+}

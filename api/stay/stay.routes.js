@@ -1,6 +1,6 @@
 import express from 'express'
 
-import { requireAuth } from '../../middlewares/requireAuth.middleware.js'
+import { requireAuth, requireHost } from '../../middlewares/requireAuth.middleware.js'
 import { log } from '../../middlewares/logger.middleware.js'
 
 import { getStays, getStayById, addStay, updateStay, removeStay, addStayMsg, removeStayMsg } from './stay.controller.js'
@@ -13,9 +13,8 @@ const router = express.Router()
 router.get('/', log, getStays)
 router.get('/:id', log, getStayById)
 router.post('/', log, requireAuth, addStay)
-router.put('/:id', requireAuth, updateStay)
-router.delete('/:id', requireAuth, removeStay)
-// router.delete('/:id', requireAuth, requireAdmin, removeStay)
+router.put('/:id', requireAuth, requireHost, updateStay)
+router.delete('/:id', requireAuth, requireHost, removeStay)
 
 router.post('/:id/msg', requireAuth, addStayMsg)
 router.delete('/:id/msg/:msgId', requireAuth, removeStayMsg)
