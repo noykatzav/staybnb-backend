@@ -54,19 +54,18 @@ async function getById(stayId) {
 }
 
 async function remove(stayId) {
-	const { loggedinUser } = asyncLocalStorage.getStore()
-	const { _id: userId, isAdmin } = loggedinUser
-
 	try {
 		const criteria = {
 			_id: ObjectId.createFromHexString(stayId),
 		}
-		if (!isAdmin) criteria['host._id'] = userId
 
 		const collection = await dbService.getCollection('stay')
 		const res = await collection.deleteOne(criteria)
 
-		if (res.deletedCount === 0) throw ('Not your stay')
+        if (res.deletedCount === 0) {
+            throw new Error('Stay not found')
+        }
+		
 		return stayId
 	} catch (err) {
 		logger.error(`cannot remove stay ${stayId}`, err)
@@ -90,7 +89,10 @@ async function add(stay) {
 			highlights: stay.highlights,
 			loc: stay.loc,
 			blockedDates: stay.blockedDates,
-			host: stay.host,
+			host: {
+				...stay.host,
+				_id: ObjectId.createFromHexString(stay.host._id),
+			},
 			reviews: [],
     		avgRating: 0,
         }
@@ -137,7 +139,7 @@ async function update(stay) {
 		const criteria = { _id: ObjectId.createFromHexString(stay._id) }
 
 		const collection = await dbService.getCollection('stay')
-		await collection.updateOne(criteria, { $set: stayToSave })
+		const res = await collection.updateOne(criteria, { $set: stayToSave })
 
 		if (res.matchedCount === 0) {
             throw new Error('Stay not found')
@@ -243,6 +245,10 @@ function _buildCriteria(filterBy) {
             { 'loc.country': { $regex: filterBy.destination, $options: 'i' } },
         ]
     }
+
+	if (filterBy.hostId) {
+    	criteria['host._id'] = ObjectId.createFromHexString(filterBy.hostId)
+	}
 
     const guestCount = (filterBy.adults || 0) + (filterBy.children || 0)
 
