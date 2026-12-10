@@ -9,6 +9,7 @@ export async function getStays(req, res) {
             sortField: req.query.sortField || '',
             sortDir: req.query.sortDir || 1,
 			pageIdx: req.query.pageIdx,
+            hostId: req.query.hostId || '',
 		}
 		const stays = await stayService.query(filterBy)
 		res.json(stays)
