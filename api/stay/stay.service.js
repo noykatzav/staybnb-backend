@@ -91,6 +91,8 @@ async function add(stay) {
 			loc: stay.loc,
 			blockedDates: stay.blockedDates,
 			host: stay.host,
+			reviews: [],
+    		avgRating: 0,
         }
 
 		const collection = await dbService.getCollection('stay')
@@ -178,9 +180,9 @@ async function removeStayMsg(stayId, msgId) {
 }
 
 function _buildCriteria(filterBy) {
-	const criteria = {}
+    const criteria = {}
 
-	if (filterBy.txt) {
+    if (filterBy.txt) {
         criteria.name = { $regex: filterBy.txt, $options: 'i' }
     }
 
@@ -192,12 +194,46 @@ function _buildCriteria(filterBy) {
         criteria.type = filterBy.type
     }
 
-	return criteria
+    if (filterBy.destination) {
+        criteria.$or = [
+            { 'loc.city': { $regex: filterBy.destination, $options: 'i' } },
+            { 'loc.country': { $regex: filterBy.destination, $options: 'i' } },
+        ]
+    }
+
+    const guestCount = (filterBy.adults || 0) + (filterBy.children || 0)
+
+    if (guestCount) {
+        criteria.capacity = { $gte: guestCount }
+    }
+
+    if (filterBy.pets) {
+        criteria.amenities = 'Pets allowed'
+    }
+
+    if (filterBy.checkIn && filterBy.checkOut) {
+        criteria.blockedDates = {
+            $not: {
+                $elemMatch: {
+                    checkIn: { $lt: filterBy.checkOut },
+                    checkOut: { $gt: filterBy.checkIn },
+                },
+            },
+        }
+    }
+
+    return criteria
 }
 
 function _buildSort(filterBy) {
-	if (!filterBy.sortField) return {}
-	return { [filterBy.sortField]: filterBy.sortDir }
+    const allowedFields = ['price', 'name', 'capacity', 'avgRating']
+
+    if (allowedFields.includes(filterBy.sortField)) {
+        const sortDir = filterBy.sortDir === -1 ? -1 : 1
+        return { [filterBy.sortField]: sortDir }
+    } else {
+        return { avgRating: -1 }
+    }
 }
 
 function _getStayRoomCounts(rooms) {
