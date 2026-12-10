@@ -4,13 +4,21 @@ import { stayService } from './stay.service.js'
 export async function getStays(req, res) {
 	try {
 		const filterBy = {
-			txt: req.query.txt || '',
-			maxPrice: +req.query.maxPrice || 0,
+            txt: req.query.txt || '',
+            maxPrice: +req.query.maxPrice || 0,
             sortField: req.query.sortField || '',
-            sortDir: req.query.sortDir || 1,
-			pageIdx: req.query.pageIdx,
+            sortDir: +(req.query.sortDir || 1),
+            pageIdx: req.query.pageIdx,
             hostId: req.query.hostId || '',
-		}
+            type: req.query.type || '',
+            destination: req.query.destination || '',
+            adults: +(req.query.adults || 0),
+            children: +(req.query.children || 0),
+            pets: req.query.pets === 'true',
+            checkIn: req.query.checkIn || '',
+            checkOut: req.query.checkOut || '',
+        }
+
 		const stays = await stayService.query(filterBy)
 		res.json(stays)
 	} catch (err) {
