@@ -76,10 +76,15 @@ async function remove(stayId) {
 
 async function add(stay) {
 	try {
-		const collection = await dbService.getCollection('stay')
-		await collection.insertOne(stay)
+		const stayToSave = {
+            ...stay,
+            ..._getStayRoomCounts(stay.rooms)
+        }
 
-		return stay
+		const collection = await dbService.getCollection('stay')
+		await collection.insertOne(stayToSave)
+
+		return stayToSave
 	} catch (err) {
 		logger.error('cannot insert stay', err)
 		throw err
@@ -95,6 +100,7 @@ async function update(stay) {
         summary: stay.summary,
         capacity: stay.capacity,
         rooms: stay.rooms,
+        ..._getStayRoomCounts(stay.rooms),
         amenities: stay.amenities,
         labels: stay.labels,
         highlights: stay.highlights,
@@ -165,4 +171,14 @@ function _buildCriteria(filterBy) {
 function _buildSort(filterBy) {
 	if (!filterBy.sortField) return {}
 	return { [filterBy.sortField]: filterBy.sortDir }
+}
+
+function _getStayRoomCounts(rooms) {
+	rooms = Array.isArray(rooms) ? rooms : []
+
+	return {
+		bedrooms: rooms.filter(room => room.type === 'bedroom').length,
+		bathrooms: rooms.filter(room => room.type === 'bathroom').length,
+		beds: rooms.reduce((count, room) => count + (room.beds?.length || 0), 0)
+	}
 }

@@ -25,6 +25,7 @@ function getById(stayId) {
 async function remove(stayId) {
     return httpService.delete(`stay/${stayId}`)
 }
+
 async function save(stay) {
     var savedStay
     if (stay._id) {
