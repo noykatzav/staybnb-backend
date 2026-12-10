@@ -104,6 +104,7 @@ export async function addStayReview(req, res) {
 		const review = {
             txt: req.body.txt,
             rate: req.body.rate,
+            stayDuration: req.body.stayDuration,
             by: loggedinUser,
         }
 

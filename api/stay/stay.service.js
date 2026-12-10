@@ -94,7 +94,7 @@ async function add(stay) {
 				_id: ObjectId.createFromHexString(stay.host._id),
 			},
 			reviews: [],
-    		avgRating: 0,
+    		rating: 0,
         }
 
 		const collection = await dbService.getCollection('stay')
@@ -163,9 +163,10 @@ async function addStayReview(stayId, review) {
                 _id: review.by._id,
                 fullname: review.by.fullname,
                 imgUrl: review.by.imgUrl,
-            },		
+            },
+            createdAt: new Date(),
+            stayDuration: review.stayDuration,		
 		}
-		
 
 		const collection = await dbService.getCollection('stay')
 		await collection.updateOne(criteria, [
@@ -181,7 +182,7 @@ async function addStayReview(stayId, review) {
             },
             {
                 $set: {
-                    avgRating: { $avg: '$reviews.rate' }
+                    rating: { $avg: '$reviews.rate' }
                 }
             }
         ])
@@ -212,7 +213,7 @@ async function removeStayReview(stayId, reviewId) {
             },
             {
                 $set: {
-                    avgRating: { $avg: '$reviews.rate' }
+                    rating: { $avg: '$reviews.rate' }
                 }
             }
         ])
@@ -275,13 +276,13 @@ function _buildCriteria(filterBy) {
 }
 
 function _buildSort(filterBy) {
-    const allowedFields = ['price', 'name', 'capacity', 'avgRating']
+    const allowedFields = ['price', 'name', 'capacity', 'rating']
 
     if (allowedFields.includes(filterBy.sortField)) {
         const sortDir = filterBy.sortDir === -1 ? -1 : 1
         return { [filterBy.sortField]: sortDir }
     } else {
-        return { avgRating: -1 }
+        return { rating: -1 }
     }
 }
 
