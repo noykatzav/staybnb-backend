@@ -10,7 +10,7 @@ export const stayService = {
     save,
     remove,
     getEmptyStay,
-    addStayMsg
+    addStayReview
 }
 window.cs = stayService
 
@@ -37,9 +37,9 @@ async function save(stay) {
     return savedStay
 }
 
-async function addStayMsg(stayId, txt) {
-    const savedMsg = await httpService.post(`stay/${stayId}/msg`, {txt})
-    return savedMsg
+async function addStayReview(stayId, txt) {
+    const savedReview = await httpService.post(`stay/${stayId}/review`, {txt})
+    return savedReview
 }
 
 

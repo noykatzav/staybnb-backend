@@ -9,7 +9,7 @@ window.onLoadUsers = onLoadUsers
 window.onAddStay = onAddStay
 window.onGetStayById = onGetStayById
 window.onRemoveStay = onRemoveStay
-window.onAddStayMsg = onAddStayMsg
+window.onAddStayReview = onAddStayReview
 
 async function onLoadStays() {
     const stays = await stayService.query()
@@ -40,13 +40,13 @@ async function onAddStay() {
     render('Saved Stay', savedStay)
 }
 
-async function onAddStayMsg() {
+async function onAddStayReview() {
     await userService.login({ username: 'puki', password: '123' })
     const id = prompt('Stay id?')
     if (!id) return
 
-    const savedMsg = await stayService.addStayMsg(id, 'some msg')
-    render('Saved Msg', savedMsg)
+    const savedReview = await stayService.addStayReview(id, 'some review')
+    render('Saved Review', savedReview)
 }
 
 function render(title, mix = '') {

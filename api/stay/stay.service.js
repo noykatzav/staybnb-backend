@@ -13,8 +13,8 @@ export const stayService = {
 	getById,
 	add,
 	update,
-	addStayMsg,
-	removeStayMsg,
+	addStayReview,
+	removeStayReview,
 }
 
 async function query(filterBy = { txt: '' }) {
@@ -150,31 +150,74 @@ async function update(stay) {
 	}
 }
 
-async function addStayMsg(stayId, msg) {
+async function addStayReview(stayId, review) {
 	try {
 		const criteria = { _id: ObjectId.createFromHexString(stayId) }
-		msg.id = makeId()
+		const reviewToSave = {
+			id: 'r' + makeId(5),
+			txt: review.txt,
+            rate: review.rate,
+            by: {
+                _id: review.by._id,
+                fullname: review.by.fullname,
+                imgUrl: review.by.imgUrl,
+            },		
+		}
+		
 
 		const collection = await dbService.getCollection('stay')
-		await collection.updateOne(criteria, { $push: { msgs: msg } })
+		await collection.updateOne(criteria, [
+            {
+                $set: {
+                    reviews: {
+                        $concatArrays: [
+                            { $ifNull: ['$reviews', []] },
+                            { $literal: [reviewToSave] }
+                        ]
+                    }
+                }
+            },
+            {
+                $set: {
+                    avgRating: { $avg: '$reviews.rate' }
+                }
+            }
+        ])
 
-		return msg
+		return reviewToSave
 	} catch (err) {
-		logger.error(`cannot add stay msg ${stayId}`, err)
+		logger.error(`cannot add stay review ${stayId}`, err)
 		throw err
 	}
 }
 
-async function removeStayMsg(stayId, msgId) {
+async function removeStayReview(stayId, reviewId) {
 	try {
 		const criteria = { _id: ObjectId.createFromHexString(stayId) }
 
 		const collection = await dbService.getCollection('stay')
-		await collection.updateOne(criteria, { $pull: { msgs: { id: msgId } } })
+		await collection.updateOne(criteria, [
+            {
+                $set: {
+                    reviews: {
+                        $filter: {
+                            input: { $ifNull: ['$reviews', []] },
+                            as: 'review',
+                            cond: { $ne: ['$$review.id', reviewId] }
+                        }
+                    }
+                }
+            },
+            {
+                $set: {
+                    avgRating: { $avg: '$reviews.rate' }
+                }
+            }
+        ])
 
-		return msgId
+		return reviewId
 	} catch (err) {
-		logger.error(`cannot remove stay msg ${stayId}`, err)
+		logger.error(`cannot remove stay review ${stayId}`, err)
 		throw err
 	}
 }

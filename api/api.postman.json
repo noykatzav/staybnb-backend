@@ -10,10 +10,10 @@
 			"name": "Stays",
 			"item": [
 				{
-					"name": "Msgs",
+					"name": "Reviews",
 					"item": [
 						{
-							"name": "Add Stay Msg",
+							"name": "Add Stay review",
 							"request": {
 								"method": "POST",
 								"header": [],
@@ -27,7 +27,7 @@
 									}
 								},
 								"url": {
-									"raw": "http://localhost:3030/api/stay/669145477ed386ad1a905074/msg",
+									"raw": "http://localhost:3030/api/stay/669145477ed386ad1a905074/review",
 									"protocol": "http",
 									"host": [
 										"localhost"
@@ -37,14 +37,14 @@
 										"api",
 										"stay",
 										"669145477ed386ad1a905074",
-										"msg"
+										"review"
 									]
 								}
 							},
 							"response": []
 						},
 						{
-							"name": "Remove Stay Msg",
+							"name": "Remove Stay review",
 							"request": {
 								"method": "DELETE",
 								"header": [],
@@ -58,7 +58,7 @@
 									}
 								},
 								"url": {
-									"raw": "http://localhost:3030/api/stay/669145477ed386ad1a905074/msg/66HyQ",
+									"raw": "http://localhost:3030/api/stay/669145477ed386ad1a905074/review/66HyQ",
 									"protocol": "http",
 									"host": [
 										"localhost"
@@ -68,7 +68,7 @@
 										"api",
 										"stay",
 										"669145477ed386ad1a905074",
-										"msg",
+										"review",
 										"66HyQ"
 									]
 								}

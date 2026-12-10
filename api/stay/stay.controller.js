@@ -87,32 +87,34 @@ export async function removeStay(req, res) {
 	}
 }
 
-export async function addStayMsg(req, res) {
+export async function addStayReview(req, res) {
 	const { loggedinUser } = req
 
 	try {
 		const stayId = req.params.id
-		const msg = {
-			txt: req.body.txt,
-			by: loggedinUser,
-		}
-		const savedMsg = await stayService.addStayMsg(stayId, msg)
-		res.json(savedMsg)
+		const review = {
+            txt: req.body.txt,
+            rate: req.body.rate,
+            by: loggedinUser,
+        }
+
+		const savedReview = await stayService.addStayReview(stayId, review)
+		res.json(savedReview)
 	} catch (err) {
-		logger.error('Failed to add stay msg', err)
-		res.status(400).send({ err: 'Failed to add stay msg' })
+		logger.error('Failed to add stay review', err)
+		res.status(400).send({ err: 'Failed to add stay review' })
 	}
 }
 
-export async function removeStayMsg(req, res) {
+export async function removeStayReview(req, res) {
 	try {
-		const { id: stayId, msgId } = req.params
+		const { id: stayId, reviewId } = req.params
 
-		const removedId = await stayService.removeStayMsg(stayId, msgId)
+		const removedId = await stayService.removeStayReview(stayId, reviewId)
 		res.send(removedId)
 	} catch (err) {
-		logger.error('Failed to remove stay msg', err)
-		res.status(400).send({ err: 'Failed to remove stay msg' })
+		logger.error('Failed to remove stay review', err)
+		res.status(400).send({ err: 'Failed to remove stay review' })
 	}
 }
 
