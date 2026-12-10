@@ -136,7 +136,7 @@ async function update(stay) {
     }
 	
 	try {
-		const criteria = { _id: ObjectId.createFromHexString(stay._id) }
+		const criteria = { _id: stay._id }
 
 		const collection = await dbService.getCollection('stay')
 		const res = await collection.updateOne(criteria, { $set: stayToSave })
@@ -289,8 +289,8 @@ function _getStayRoomCounts(rooms) {
 	rooms = Array.isArray(rooms) ? rooms : []
 
 	return {
-		bedrooms: rooms.filter(room => room.type === 'bedroom').length,
-		bathrooms: rooms.filter(room => room.type === 'bathroom').length,
+		bedrooms: rooms.filter(room => room.roomType === 'bedroom').length,
+		bathrooms: rooms.filter(room => room.roomType === 'bathroom').length,
 		beds: rooms.reduce((count, room) => count + (room.beds?.length || 0), 0)
 	}
 }
