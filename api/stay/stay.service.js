@@ -77,8 +77,20 @@ async function remove(stayId) {
 async function add(stay) {
 	try {
 		const stayToSave = {
-            ...stay,
-            ..._getStayRoomCounts(stay.rooms)
+			name: stay.name,
+			type: stay.type,
+			imgUrls: stay.imgUrls,
+			price: stay.price,
+			summary: stay.summary,
+			capacity: stay.capacity,
+			rooms: stay.rooms,
+			..._getStayRoomCounts(stay.rooms),
+			amenities: stay.amenities,
+			labels: stay.labels,
+			highlights: stay.highlights,
+			loc: stay.loc,
+			blockedDates: stay.blockedDates,
+			host: stay.host,
         }
 
 		const collection = await dbService.getCollection('stay')
@@ -92,20 +104,31 @@ async function add(stay) {
 }
 
 async function update(stay) {
-	const stayToSave = {
-        name: stay.name,
-        type: stay.type,
-        imgUrls: stay.imgUrls,
-        price: stay.price,
-        summary: stay.summary,
-        capacity: stay.capacity,
-        rooms: stay.rooms,
-        ..._getStayRoomCounts(stay.rooms),
-        amenities: stay.amenities,
-        labels: stay.labels,
-        highlights: stay.highlights,
-        loc: stay.loc,
-        blockedDates: stay.blockedDates,
+    const allowedFields = [
+        'name',
+        'type',
+        'imgUrls',
+        'price',
+        'summary',
+        'capacity',
+        'rooms',
+        'amenities',
+        'labels',
+        'highlights',
+        'loc',
+        'blockedDates',
+    ]
+
+    const stayToSave = {}
+
+    allowedFields.forEach(field => {
+        if (stay[field] !== undefined) {
+            stayToSave[field] = stay[field]
+        }
+    })
+
+    if (stay.rooms !== undefined) {
+        Object.assign(stayToSave, _getStayRoomCounts(stay.rooms))
     }
 	
 	try {
@@ -114,7 +137,11 @@ async function update(stay) {
 		const collection = await dbService.getCollection('stay')
 		await collection.updateOne(criteria, { $set: stayToSave })
 
-		return stay
+		if (res.matchedCount === 0) {
+            throw new Error('Stay not found')
+        }
+
+        return { ...stay, ...stayToSave }
 	} catch (err) {
 		logger.error(`cannot update stay ${stay._id}`, err)
 		throw err

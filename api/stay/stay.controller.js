@@ -31,27 +31,19 @@ export async function getStayById(req, res) {
 
 export async function addStay(req, res) {
 	const { loggedinUser, body } = req
-	const stay = {
-        name: body.name,
-        type: body.type,
-        imgUrls: body.imgUrls,
-        price: body.price,
-        summary: body.summary,
-        capacity: body.capacity,
-        bedrooms: body.bedrooms,
-        beds: body.beds,
-        bathrooms: body.bathrooms,
-        amenities: body.amenities,
-        labels: body.labels,
-        highlights: body.highlights,
+    
+	const errors = _validateStay(body)
+    if (errors.length) {
+        return res.status(400).send({ errors })
+    }
+
+    const stay = {
+        ...body,
         host: loggedinUser,
-        loc: body.loc,
         reviews: [],
-        blockedDates: [],
     }
 	
 	try {
-		stay.host = loggedinUser
 		const addedStay = await stayService.add(stay)
 		res.json(addedStay)
 	} catch (err) {
@@ -63,10 +55,17 @@ export async function addStay(req, res) {
 export async function updateStay(req, res) {
     const { stay } = req
 
+	const errors = _validateStayUpdate(req.body)
+    if (errors.length) {
+        return res.status(400).send({ errors })
+    }
+
 	try {
 		const updatedStay = await stayService.update({
             ...stay,
             ...req.body,
+            _id: stay._id,
+            host: stay.host,
         })
 
 		res.json(updatedStay)
@@ -115,4 +114,118 @@ export async function removeStayMsg(req, res) {
 		logger.error('Failed to remove stay msg', err)
 		res.status(400).send({ err: 'Failed to remove stay msg' })
 	}
+}
+
+function _validateStayUpdate(stay) {
+    const errors = []
+
+    if (stay.name !== undefined) {
+        if (typeof stay.name !== 'string' || !stay.name.trim()) {
+            errors.push('Name must be a non-empty string')
+        }
+    }
+
+    if (stay.type !== undefined) {
+        if (typeof stay.type !== 'string' || !stay.type.trim()) {
+            errors.push('Type must be a non-empty string')
+        }
+    }
+
+    if (stay.imgUrls !== undefined) {
+        if (!Array.isArray(stay.imgUrls) || !stay.imgUrls.every(url => typeof url === 'string')) {
+            errors.push('Image URLs must be an array of strings')
+        }
+    }
+
+    if (stay.price !== undefined) {
+        if (typeof stay.price !== 'number' || !Number.isFinite(stay.price) || stay.price <= 0) {
+            errors.push('Price must be a positive number')
+        }
+    }
+
+    if (stay.summary !== undefined && typeof stay.summary !== 'string') {
+        errors.push('Summary must be a string')
+    }
+
+    if (stay.capacity !== undefined) {
+        if (!Number.isInteger(stay.capacity) || stay.capacity <= 0) {
+            errors.push('Capacity must be a positive integer')
+        }
+    }
+
+    if (stay.amenities !== undefined && !Array.isArray(stay.amenities)) {
+        errors.push('Amenities must be an array')
+    }
+
+    if (stay.labels !== undefined && !Array.isArray(stay.labels)) {
+        errors.push('Labels must be an array')
+    }
+
+    if (stay.highlights !== undefined && !Array.isArray(stay.highlights)) {
+        errors.push('Highlights must be an array')
+    }
+
+    if (stay.loc !== undefined && (typeof stay.loc !== 'object' || stay.loc === null || Array.isArray(stay.loc))) {
+        errors.push('Location must be an object')
+    }
+
+    if (stay.blockedDates !== undefined && !Array.isArray(stay.blockedDates)) {
+        errors.push('Blocked dates must be an array')
+    }
+
+    if (stay.rooms !== undefined && !Array.isArray(stay.rooms)) {
+        errors.push('Rooms must be an array')
+    }
+
+    return errors
+}
+
+function _validateStay(stay) {
+    const errors = []
+
+    if (typeof stay.name !== 'string' || !stay.name.trim()) {
+        errors.push('Name is required')
+    }
+
+    if (typeof stay.type !== 'string' || !stay.type.trim()) {
+        errors.push('Type is required')
+    }
+
+    if (!Array.isArray(stay.imgUrls) || !stay.imgUrls.every(url => typeof url === 'string')) {
+        errors.push('Image URLs must be an array of strings')
+    }
+
+    if (typeof stay.price !== 'number' || !Number.isFinite(stay.price) || stay.price <= 0) {
+        errors.push('Price must be a positive number')
+    }
+
+    if (typeof stay.summary !== 'string' || !stay.summary.trim()) {
+        errors.push('Summary is required')
+    }
+
+    if (!Number.isInteger(stay.capacity) || stay.capacity <= 0) {
+        errors.push('Capacity must be a positive integer')
+    }
+
+    if (!Array.isArray(stay.rooms)) {
+        errors.push('Rooms must be an array')
+    }
+
+    if (!Array.isArray(stay.amenities)) {
+        errors.push('Amenities must be an array')
+    }
+
+    if (!Array.isArray(stay.labels)) {
+        errors.push('Labels must be an array')
+    }
+
+    if (!Array.isArray(stay.highlights)) {
+        errors.push('Highlights must be an array')
+    }
+
+    if (!stay.loc || typeof stay.loc !== 'object' || Array.isArray(stay.loc)) {
+        errors.push('Location is required')
+    }
+
+    return errors
 }
