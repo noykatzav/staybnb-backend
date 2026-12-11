@@ -25,12 +25,14 @@ async function query(filterBy = { txt: '' }) {
 		const collection = await dbService.getCollection('stay')
 		var stayCursor = await collection.find(criteria, { sort })
 
-		if (filterBy.pageIdx !== undefined) {
-			stayCursor.skip(filterBy.pageIdx * PAGE_SIZE).limit(PAGE_SIZE)
-		}
+		stayCursor.skip((filterBy.pageIdx ?? 0) * PAGE_SIZE).limit(PAGE_SIZE)
 
 		const stays = await stayCursor.toArray()
 
+		if (filterBy.pageInfo) {
+			const total = await collection.countDocuments(criteria)
+			return { stays, total, pageCount: Math.ceil(total / PAGE_SIZE) }
+		}
 		return stays
 	} catch (err) {
 		logger.error('cannot find stays', err)
@@ -279,9 +281,9 @@ function _buildSort(filterBy) {
 
     if (allowedFields.includes(filterBy.sortField)) {
         const sortDir = filterBy.sortDir === -1 ? -1 : 1
-        return { [filterBy.sortField]: sortDir }
+        return { [filterBy.sortField]: sortDir, _id: 1 }
     } else {
-        return { avgRating: -1 }
+        return { avgRating: -1, _id: 1 }
     }
 }
 

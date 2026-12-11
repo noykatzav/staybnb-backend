@@ -9,6 +9,7 @@ export async function getStays(req, res) {
             sortField: req.query.sortField || '',
             sortDir: +(req.query.sortDir || 1),
             pageIdx: req.query.pageIdx,
+            pageInfo: req.query.pageInfo === 'true',
             hostId: req.query.hostId || '',
             type: req.query.type || '',
             destination: req.query.destination || '',
