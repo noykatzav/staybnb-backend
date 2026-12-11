@@ -1,143 +1,59 @@
-# Coding Academy Backend Starter
+# Staybnb Backend
 
-A Node.js backend service supporting the Coding Academy E2E starter project. This service provides RESTful APIs, real-time WebSocket functionality, and MongoDB integration.
+Node.js backend for Staybnb, using Express, MongoDB, and Socket.IO.
 
-## 🚀 Quick Start
+## Run locally
 
-1. Install dependencies:
+You need Node.js, npm, and MongoDB listening on `127.0.0.1:27017`. If you use Docker for MongoDB, start a container with:
+
 ```bash
-npm install
+docker run --name staybnb-mongo -p 27017:27017 -d mongo:7
 ```
 
-2. Start the server:
+On later runs, use `docker start staybnb-mongo` instead.
+
+From this directory, install dependencies and start the backend:
+
 ```bash
-npm run dev     # Development mode with hot reload
-npm start       # Production mode
+npm ci
+npm run dev
 ```
 
-## 📡 API Endpoints
+The server listens on `http://localhost:3030` by default. Check the database connection with:
 
-### Cars API
-- `GET /api/car` - Get all cars with optional filtering
-- `GET /api/car/:id` - Get car by ID
-- `POST /api/car` - Create new car
-- `PUT /api/car/:id` - Update car
-- `DELETE /api/car/:id` - Delete car
-- `POST /api/car/:id/msg` - Add message to car
-
-### Users API
-- `POST /api/auth/signup` - Register new user
-- `POST /api/auth/login` - Login user
-- `POST /api/auth/logout` - Logout user
-- `GET /api/user` - Get all users
-- `GET /api/user/:id` - Get user by ID
-
-### Reviews API
-- `GET /api/review` - Get all reviews
-- `POST /api/review` - Create new review
-- `DELETE /api/review/:id` - Delete review
-
-## 🏗️ Project Structure
-
-```
-api/
-├── auth/         # Authentication routes and logic
-├── user/         # User management
-├── car/          # Car CRUD operations
-└── review/       # Review system
-services/
-├── db.service.js       # Database connectivity
-├── socket.service.js   # WebSocket functionality
-├── logger.service.js   # Logging utility
-└── util.service.js     # Helper functions
-middlewares/
-├── requireAuth.js      # Authentication middleware
-└── setupAls.js        # Async local storage setup
-```
-
-## 💾 Database Schema
-
-### Car Collection
-```js
-{
-  vendor: String,
-  speed: Number,
-  owner: { type: ObjectId, ref: 'User' },
-  msgs: [{
-    id: String,
-    txt: String,
-    by: { _id, fullname }
-  }]
-}
-```
-
-### User Collection
-```js
-{
-  username: String,
-  password: String,
-  fullname: String,
-  score: Number,
-  isAdmin: Boolean
-}
-```
-
-### Review Collection
-```js
-{
-  txt: String,
-  byUserId: ObjectId,
-  aboutUserId: ObjectId
-}
-```
-
-## 🔒 Authentication
-
-Uses JWT (JSON Web Tokens) for stateless authentication. Tokens are stored in cookies and validated through middleware.
-
-## 🔌 WebSocket Events
-
-- `user-watch` - User status updates
-- `chat-new-msg` - New chat messages
-- `review-about-you` - New review notifications
-- `review-added` - Review created
-- `review-removed` - Review deleted
-
-## 🛠️ Development
-
-### Error Handling
-```js
-try {
-  // Your code
-} catch (err) {
-  logger.error('Failed to do something', err)
-  throw err
-}
-```
-
-### Async Local Storage
-Used for tracking request context, especially for logging and user sessions.
-
-## 📝 Logging
-
-Logs are stored in the `/logs` directory with the following levels:
-- DEBUG - Development information
-- INFO - General application events
-- WARN - Warning conditions
-- ERROR - Error events
-
-## 🔥 Production Deployment
-
-1. Set production environment variables
-2. Build the frontend:
 ```bash
-cd ../frontend-react && npm run build
+curl http://localhost:3030/api/stay
 ```
-3. Start the server:
+
+An empty array is expected if the database has no stays. In development, the backend uses the MongoDB database `staybnb_db_dev`. Set `PORT` to use a different server port.
+
+`npm start` and `npm run dev` both run `nodemon` with automatic restarts.
+
+## Load local database data
+
+After editing `data/users.json`, `data/stays.json`, or `data/orders.json`, run one of these commands:
+
 ```bash
-npm start
+npm run db:update  # Insert new IDs and replace matching documents; keep other database records
+npm run db:reset   # Replace the user, stay, and order collections entirely
 ```
 
-## 📄 License
+Both commands use the local `staybnb_db_dev` database and validate the JSON files before writing. `db:reset` stages all files before replacing the collections. Neither command runs when the server starts. Include the files in `data/` in your Git commit if others should be able to run these commands on their machines.
 
-Coding Academy - Built with ❤️ for teaching modern fullstack development
+## API routes
+
+- Auth: `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/logout`
+- Users: `GET /api/user`, `GET /api/user/:id`, `PUT /api/user/:id`, `DELETE /api/user/:id`
+- Stays: `GET /api/stay`, `GET /api/stay/:id`, `POST /api/stay`, `PUT /api/stay/:id`, `DELETE /api/stay/:id`
+- Stay reviews: `POST /api/stay/:id/review`, `DELETE /api/stay/:id/review/:reviewId`
+- Orders: `GET /api/order`, `POST /api/order`, `DELETE /api/order/:id`
+
+`GET /api/stay` returns 20 stays per page. Pass `pageIdx=0` for the first page, then increment it. Add `pageInfo=true` to receive `{ "stays": [...], "total": 3000, "pageCount": 150 }` instead of an array; the counts reflect the active filters.
+
+Routes using `requireAuth` need the `loginToken` cookie set by login or signup. The token is encrypted with `SECRET`; it is not a JWT.
+
+## Production
+
+Set `MONGO_URL`, `DB_NAME`, and `SECRET` in the environment, then run `npm run server:prod:mac` on macOS/Linux. The server uses `PORT` if set, or `3030` otherwise. In production mode, it also serves files from `public/`.
+
+Logs are written to `logs/backend.log`.
