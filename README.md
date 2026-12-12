@@ -46,7 +46,10 @@ Both commands use the local `staybnb_db_dev` database and validate the JSON file
 - Users: `GET /api/user`, `GET /api/user/:id`, `PUT /api/user/:id`, `DELETE /api/user/:id`
 - Stays: `GET /api/stay`, `GET /api/stay/:id`, `POST /api/stay`, `PUT /api/stay/:id`, `DELETE /api/stay/:id`
 - Stay reviews: `POST /api/stay/:id/review`, `DELETE /api/stay/:id/review/:reviewId`
+- Image upload: `POST /api/upload` with a JPEG, PNG, WebP, or GIF body (up to 10 MB); returns `secure_url`, `height`, and `width`
 - Orders: `GET /api/order`, `POST /api/order`, `DELETE /api/order/:id`
+
+Image uploads go from the backend to Cloudinary. Set `CLOUDINARY_CLOUD_NAME` and `CLOUDINARY_UPLOAD_PRESET` to override the demo account and unsigned preset.
 
 `GET /api/stay` returns 20 stays per page. Pass `pageIdx=0` for the first page, then increment it. Add `pageInfo=true` to receive `{ "stays": [...], "total": 3000, "pageCount": 150 }` instead of an array; the counts reflect the active filters.
 

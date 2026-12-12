@@ -1,9 +1,6 @@
-import { ObjectId } from 'mongodb'
-
 import { logger } from '../../services/logger.service.js'
-import { makeId } from '../../services/util.service.js'
+import { makeId, toObjectId } from '../../services/util.service.js'
 import { dbService } from '../../services/db.service.js'
-import { asyncLocalStorage } from '../../services/als.service.js'
 
 const PAGE_SIZE = 20
 
@@ -42,7 +39,7 @@ async function query(filterBy = { txt: '' }) {
 
 async function getById(stayId) {
 	try {
-		const criteria = { _id: ObjectId.createFromHexString(stayId) }
+		const criteria = { _id: toObjectId(stayId) }
 
 		const collection = await dbService.getCollection('stay')
 		const stay = await collection.findOne(criteria)
@@ -58,16 +55,16 @@ async function getById(stayId) {
 async function remove(stayId) {
 	try {
 		const criteria = {
-			_id: ObjectId.createFromHexString(stayId),
+			_id: toObjectId(stayId),
 		}
 
 		const collection = await dbService.getCollection('stay')
 		const res = await collection.deleteOne(criteria)
 
-        if (res.deletedCount === 0) {
-            throw new Error('Stay not found')
-        }
-		
+		if (res.deletedCount === 0) {
+			throw new Error('Stay not found')
+		}
+
 		return stayId
 	} catch (err) {
 		logger.error(`cannot remove stay ${stayId}`, err)
@@ -93,11 +90,11 @@ async function add(stay) {
 			blockedDates: stay.blockedDates,
 			host: {
 				...stay.host,
-				_id: ObjectId.createFromHexString(stay.host._id),
+				_id: toObjectId(stay.host._id),
 			},
 			reviews: [],
 			avgRating: null,
-        }
+		}
 
 		const collection = await dbService.getCollection('stay')
 		await collection.insertOne(stayToSave)
@@ -110,44 +107,44 @@ async function add(stay) {
 }
 
 async function update(stay) {
-    const allowedFields = [
-        'name',
-        'type',
-        'imgUrls',
-        'price',
-        'summary',
-        'capacity',
-        'rooms',
-        'amenities',
-        'labels',
-        'highlights',
-        'loc',
-        'blockedDates',
-    ]
+	const allowedFields = [
+		'name',
+		'type',
+		'imgUrls',
+		'price',
+		'summary',
+		'capacity',
+		'rooms',
+		'amenities',
+		'labels',
+		'highlights',
+		'loc',
+		'blockedDates',
+	]
 
-    const stayToSave = {}
+	const stayToSave = {}
 
-    allowedFields.forEach(field => {
-        if (stay[field] !== undefined) {
-            stayToSave[field] = stay[field]
-        }
-    })
+	allowedFields.forEach(field => {
+		if (stay[field] !== undefined) {
+			stayToSave[field] = stay[field]
+		}
+	})
 
-    if (stay.rooms !== undefined) {
-        Object.assign(stayToSave, _getStayRoomCounts(stay.rooms))
-    }
-	
+	if (stay.rooms !== undefined) {
+		Object.assign(stayToSave, _getStayRoomCounts(stay.rooms))
+	}
+
 	try {
-		const criteria = { _id: ObjectId.createFromHexString(stay._id) }
+		const criteria = { _id: toObjectId(stay._id) }
 
 		const collection = await dbService.getCollection('stay')
 		const res = await collection.updateOne(criteria, { $set: stayToSave })
 
 		if (res.matchedCount === 0) {
-            throw new Error('Stay not found')
-        }
+			throw new Error('Stay not found')
+		}
 
-        return { ...stay, ...stayToSave }
+		return { ...stay, ...stayToSave }
 	} catch (err) {
 		logger.error(`cannot update stay ${stay._id}`, err)
 		throw err
@@ -156,45 +153,46 @@ async function update(stay) {
 
 async function addStayReview(stayId, review) {
 	try {
-		const reviewerId = ObjectId.createFromHexString(review.by._id.toString())
+		const reviewerId = toObjectId(review.by._id)
 		const criteria = {
-			_id: ObjectId.createFromHexString(stayId),
+			_id: toObjectId(stayId),
 			'host._id': { $ne: reviewerId },
 			'reviews.by._id': { $ne: reviewerId },
 		}
 		const reviewToSave = {
 			id: 'r' + makeId(5),
 			txt: review.txt,
-            rate: review.rate,
-            by: {
-                _id: reviewerId,
-                fullname: review.by.fullname,
-                imgUrl: review.by.imgUrl,
+			rate: review.rate,
+			by: {
+				_id: reviewerId,
+				fullname: review.by.fullname,
+				imgUrl: review.by.imgUrl,
 			},
 			createdAt: new Date(),
 			stayDuration: review.stayDuration,
 		}
-		
 
 		const collection = await dbService.getCollection('stay')
 		const result = await collection.updateOne(criteria, [
-            {
-                $set: {
-                    reviews: {
-                        $concatArrays: [
-                            { $ifNull: ['$reviews', []] },
-                            { $literal: [reviewToSave] }
-                        ]
-                    }
-                }
-            },
-            {
-                $set: {
-                    avgRating: { $round: [{ $avg: '$reviews.rate' }, 2] }
-                }
-            }
-        ])
-		if (!result.matchedCount) throw new Error('Stay not found, host cannot review, or user already reviewed')
+			{
+				$set: {
+					reviews: {
+						$concatArrays: [
+							{ $ifNull: ['$reviews', []] },
+							{ $literal: [reviewToSave] },
+						],
+					},
+				},
+			},
+			{
+				$set: {
+					avgRating: { $round: [{ $avg: '$reviews.rate' }, 2] },
+				},
+			},
+		])
+		if (!result.matchedCount) {
+			throw new Error('Stay not found, host cannot review, or user already reviewed')
+		}
 
 		return reviewToSave
 	} catch (err) {
@@ -205,27 +203,27 @@ async function addStayReview(stayId, review) {
 
 async function removeStayReview(stayId, reviewId) {
 	try {
-		const criteria = { _id: ObjectId.createFromHexString(stayId) }
+		const criteria = { _id: toObjectId(stayId) }
 
 		const collection = await dbService.getCollection('stay')
 		await collection.updateOne(criteria, [
-            {
-                $set: {
-                    reviews: {
-                        $filter: {
-                            input: { $ifNull: ['$reviews', []] },
-                            as: 'review',
-                            cond: { $ne: ['$$review.id', reviewId] }
-                        }
-                    }
-                }
-            },
-            {
-                $set: {
-                    avgRating: { $round: [{ $avg: '$reviews.rate' }, 2] }
-                }
-            }
-        ])
+			{
+				$set: {
+					reviews: {
+						$filter: {
+							input: { $ifNull: ['$reviews', []] },
+							as: 'review',
+							cond: { $ne: ['$$review.id', reviewId] },
+						},
+					},
+				},
+			},
+			{
+				$set: {
+					avgRating: { $round: [{ $avg: '$reviews.rate' }, 2] },
+				},
+			},
+		])
 
 		return reviewId
 	} catch (err) {
@@ -235,64 +233,64 @@ async function removeStayReview(stayId, reviewId) {
 }
 
 function _buildCriteria(filterBy) {
-    const criteria = {}
+	const criteria = {}
 
-    if (filterBy.txt) {
-        criteria.name = { $regex: filterBy.txt, $options: 'i' }
-    }
-
-    if (filterBy.maxPrice) {
-        criteria.price = { $lte: filterBy.maxPrice }
-    }
-
-    if (filterBy.type) {
-        criteria.type = filterBy.type
-    }
-
-    if (filterBy.destination) {
-        criteria.$or = [
-            { 'loc.city': { $regex: filterBy.destination, $options: 'i' } },
-            { 'loc.country': { $regex: filterBy.destination, $options: 'i' } },
-        ]
-    }
-
-	if (filterBy.hostId) {
-    	criteria['host._id'] = ObjectId.createFromHexString(filterBy.hostId)
+	if (filterBy.txt) {
+		criteria.name = { $regex: filterBy.txt, $options: 'i' }
 	}
 
-    const guestCount = (filterBy.adults || 0) + (filterBy.children || 0)
+	if (filterBy.maxPrice) {
+		criteria.price = { $lte: filterBy.maxPrice }
+	}
 
-    if (guestCount) {
-        criteria.capacity = { $gte: guestCount }
-    }
+	if (filterBy.type) {
+		criteria.type = filterBy.type
+	}
 
-    if (filterBy.pets) {
-        criteria.amenities = 'Pets allowed'
-    }
+	if (filterBy.destination) {
+		criteria.$or = [
+			{ 'loc.city': { $regex: filterBy.destination, $options: 'i' } },
+			{ 'loc.country': { $regex: filterBy.destination, $options: 'i' } },
+		]
+	}
 
-    if (filterBy.checkIn && filterBy.checkOut) {
-        criteria.blockedDates = {
-            $not: {
-                $elemMatch: {
-                    checkIn: { $lt: filterBy.checkOut },
-                    checkOut: { $gt: filterBy.checkIn },
-                },
-            },
-        }
-    }
+	if (filterBy.hostId) {
+		criteria['host._id'] = toObjectId(filterBy.hostId)
+	}
 
-    return criteria
+	const guestCount = (filterBy.adults || 0) + (filterBy.children || 0)
+
+	if (guestCount) {
+		criteria.capacity = { $gte: guestCount }
+	}
+
+	if (filterBy.pets) {
+		criteria.amenities = 'Pets allowed'
+	}
+
+	if (filterBy.checkIn && filterBy.checkOut) {
+		criteria.blockedDates = {
+			$not: {
+				$elemMatch: {
+					checkIn: { $lt: filterBy.checkOut },
+					checkOut: { $gt: filterBy.checkIn },
+				},
+			},
+		}
+	}
+
+	return criteria
 }
 
 export function _buildSort(filterBy) {
-    const allowedFields = ['price', 'name', 'capacity', 'avgRating']
+	const allowedFields = ['price', 'name', 'capacity', 'avgRating']
 
-    if (allowedFields.includes(filterBy.sortField)) {
-        const sortDir = filterBy.sortDir === -1 ? -1 : 1
-        return { [filterBy.sortField]: sortDir, _id: 1 }
-    } else {
-        return { _id: 1 }
-    }
+	if (allowedFields.includes(filterBy.sortField)) {
+		const sortDir = filterBy.sortDir === -1 ? -1 : 1
+		return { [filterBy.sortField]: sortDir, _id: 1 }
+	} else {
+		return { _id: 1 }
+	}
 }
 
 function _getStayRoomCounts(rooms) {
@@ -301,6 +299,6 @@ function _getStayRoomCounts(rooms) {
 	return {
 		bedrooms: rooms.filter(room => room.type === 'bedroom').length,
 		bathrooms: rooms.filter(room => room.type === 'bathroom').length,
-		beds: rooms.reduce((count, room) => count + (room.beds?.length || 0), 0)
+		beds: rooms.reduce((count, room) => count + (room.beds?.length || 0), 0),
 	}
 }

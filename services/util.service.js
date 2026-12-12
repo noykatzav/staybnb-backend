@@ -1,3 +1,11 @@
+import { ObjectId } from 'mongodb'
+
+export function toObjectId(id) {
+	if (id instanceof ObjectId || id?._bsontype === 'ObjectId') return id
+	if (typeof id === 'string') return ObjectId.createFromHexString(id)
+	throw new Error(`Invalid ObjectId value: expected string or ObjectId, got ${typeof id}`)
+}
+
 export function makeId(length = 5) {
 	var txt = ''
 	var possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
