@@ -99,11 +99,17 @@ export async function removeStay(req, res) {
 
 export async function addStayReview(req, res) {
 	const { loggedinUser } = req
+	if (!Number.isInteger(req.body.rate) || req.body.rate < 1 || req.body.rate > 5) {
+		return res.status(400).send({ err: 'Rate must be a whole number from 1 to 5' })
+	}
+	if (typeof req.body.txt !== 'string' || !req.body.txt.trim()) {
+		return res.status(400).send({ err: 'Review text is required' })
+	}
 
 	try {
 		const stayId = req.params.id
 		const review = {
-            txt: req.body.txt,
+            txt: req.body.txt.trim(),
             rate: req.body.rate,
             by: loggedinUser,
         }

@@ -19,7 +19,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n    \"txt\": \"Like this stay\"\n}",
+									"raw": "{\n    \"txt\": \"We enjoyed the stay and the kitchen was handy.\",\n    \"rate\": 5\n}",
 									"options": {
 										"raw": {
 											"language": "json"

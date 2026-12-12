@@ -96,7 +96,7 @@ async function add(stay) {
 				_id: ObjectId.createFromHexString(stay.host._id),
 			},
 			reviews: [],
-    		avgRating: 0,
+			avgRating: null,
         }
 
 		const collection = await dbService.getCollection('stay')
@@ -156,21 +156,27 @@ async function update(stay) {
 
 async function addStayReview(stayId, review) {
 	try {
-		const criteria = { _id: ObjectId.createFromHexString(stayId) }
+		const reviewerId = ObjectId.createFromHexString(review.by._id.toString())
+		const criteria = {
+			_id: ObjectId.createFromHexString(stayId),
+			'host._id': { $ne: reviewerId },
+			'reviews.by._id': { $ne: reviewerId },
+		}
 		const reviewToSave = {
 			id: 'r' + makeId(5),
 			txt: review.txt,
             rate: review.rate,
             by: {
-                _id: review.by._id,
+                _id: reviewerId,
                 fullname: review.by.fullname,
                 imgUrl: review.by.imgUrl,
-            },		
+			},
+			createdAt: new Date(),
 		}
 		
 
 		const collection = await dbService.getCollection('stay')
-		await collection.updateOne(criteria, [
+		const result = await collection.updateOne(criteria, [
             {
                 $set: {
                     reviews: {
@@ -183,10 +189,11 @@ async function addStayReview(stayId, review) {
             },
             {
                 $set: {
-                    avgRating: { $avg: '$reviews.rate' }
+                    avgRating: { $round: [{ $avg: '$reviews.rate' }, 2] }
                 }
             }
         ])
+		if (!result.matchedCount) throw new Error('Stay not found, host cannot review, or user already reviewed')
 
 		return reviewToSave
 	} catch (err) {
@@ -214,7 +221,7 @@ async function removeStayReview(stayId, reviewId) {
             },
             {
                 $set: {
-                    avgRating: { $avg: '$reviews.rate' }
+                    avgRating: { $round: [{ $avg: '$reviews.rate' }, 2] }
                 }
             }
         ])
@@ -276,14 +283,14 @@ function _buildCriteria(filterBy) {
     return criteria
 }
 
-function _buildSort(filterBy) {
+export function _buildSort(filterBy) {
     const allowedFields = ['price', 'name', 'capacity', 'avgRating']
 
     if (allowedFields.includes(filterBy.sortField)) {
         const sortDir = filterBy.sortDir === -1 ? -1 : 1
         return { [filterBy.sortField]: sortDir, _id: 1 }
     } else {
-        return { avgRating: -1, _id: 1 }
+        return { _id: 1 }
     }
 }
 
