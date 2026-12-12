@@ -44,8 +44,10 @@ async function onAddStayReview() {
     await userService.login({ username: 'puki', password: '123' })
     const id = prompt('Stay id?')
     if (!id) return
-
-    const savedReview = await stayService.addStayReview(id, 'some review')
+    const txt = prompt('Review text?')
+    if (!txt) return
+    const rate = Number(document.querySelector('#review-rate').value)
+    const savedReview = await stayService.addStayReview(id, txt, rate)
     render('Saved Review', savedReview)
 }
 

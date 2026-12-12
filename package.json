@@ -7,6 +7,8 @@
     "scripts": {
         "start": "nodemon server.js",
         "dev": "nodemon server.js",
+        "db:reset": "node scripts/load-db.js reset",
+        "db:update": "node scripts/load-db.js update",
         "server:dev": "nodemon server.js",
         "server:prod": "set NODE_ENV=production&node server.js",
         "server:prod:mac": "export NODE_ENV=production && node server.js"

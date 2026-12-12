@@ -25,12 +25,14 @@ async function query(filterBy = { txt: '' }) {
 		const collection = await dbService.getCollection('stay')
 		var stayCursor = await collection.find(criteria, { sort })
 
-		if (filterBy.pageIdx !== undefined) {
-			stayCursor.skip(filterBy.pageIdx * PAGE_SIZE).limit(PAGE_SIZE)
-		}
+		stayCursor.skip((filterBy.pageIdx ?? 0) * PAGE_SIZE).limit(PAGE_SIZE)
 
 		const stays = await stayCursor.toArray()
 
+		if (filterBy.pageInfo) {
+			const total = await collection.countDocuments(criteria)
+			return { stays, total, pageCount: Math.ceil(total / PAGE_SIZE) }
+		}
 		return stays
 	} catch (err) {
 		logger.error('cannot find stays', err)
@@ -94,7 +96,7 @@ async function add(stay) {
 				_id: ObjectId.createFromHexString(stay.host._id),
 			},
 			reviews: [],
-    		rating: 0,
+			avgRating: null,
         }
 
 		const collection = await dbService.getCollection('stay')
@@ -136,7 +138,7 @@ async function update(stay) {
     }
 	
 	try {
-		const criteria = { _id: stay._id }
+		const criteria = { _id: ObjectId.createFromHexString(stay._id) }
 
 		const collection = await dbService.getCollection('stay')
 		const res = await collection.updateOne(criteria, { $set: stayToSave })
@@ -154,22 +156,27 @@ async function update(stay) {
 
 async function addStayReview(stayId, review) {
 	try {
-		const criteria = { _id: ObjectId.createFromHexString(stayId) }
+		const reviewerId = ObjectId.createFromHexString(review.by._id.toString())
+		const criteria = {
+			_id: ObjectId.createFromHexString(stayId),
+			'host._id': { $ne: reviewerId },
+			'reviews.by._id': { $ne: reviewerId },
+		}
 		const reviewToSave = {
 			id: 'r' + makeId(5),
 			txt: review.txt,
             rate: review.rate,
             by: {
-                _id: review.by._id,
+                _id: reviewerId,
                 fullname: review.by.fullname,
                 imgUrl: review.by.imgUrl,
-            },
-            createdAt: new Date(),
-            stayDuration: review.stayDuration,		
+			},
+			createdAt: new Date(),
 		}
+		
 
 		const collection = await dbService.getCollection('stay')
-		await collection.updateOne(criteria, [
+		const result = await collection.updateOne(criteria, [
             {
                 $set: {
                     reviews: {
@@ -182,10 +189,11 @@ async function addStayReview(stayId, review) {
             },
             {
                 $set: {
-                    rating: { $avg: '$reviews.rate' }
+                    avgRating: { $round: [{ $avg: '$reviews.rate' }, 2] }
                 }
             }
         ])
+		if (!result.matchedCount) throw new Error('Stay not found, host cannot review, or user already reviewed')
 
 		return reviewToSave
 	} catch (err) {
@@ -213,7 +221,7 @@ async function removeStayReview(stayId, reviewId) {
             },
             {
                 $set: {
-                    rating: { $avg: '$reviews.rate' }
+                    avgRating: { $round: [{ $avg: '$reviews.rate' }, 2] }
                 }
             }
         ])
@@ -275,14 +283,14 @@ function _buildCriteria(filterBy) {
     return criteria
 }
 
-function _buildSort(filterBy) {
-    const allowedFields = ['price', 'name', 'capacity', 'rating']
+export function _buildSort(filterBy) {
+    const allowedFields = ['price', 'name', 'capacity', 'avgRating']
 
     if (allowedFields.includes(filterBy.sortField)) {
         const sortDir = filterBy.sortDir === -1 ? -1 : 1
-        return { [filterBy.sortField]: sortDir }
+        return { [filterBy.sortField]: sortDir, _id: 1 }
     } else {
-        return { rating: -1 }
+        return { _id: 1 }
     }
 }
 
@@ -290,8 +298,8 @@ function _getStayRoomCounts(rooms) {
 	rooms = Array.isArray(rooms) ? rooms : []
 
 	return {
-		bedrooms: rooms.filter(room => room.roomType === 'bedroom').length,
-		bathrooms: rooms.filter(room => room.roomType === 'bathroom').length,
+		bedrooms: rooms.filter(room => room.type === 'bedroom').length,
+		bathrooms: rooms.filter(room => room.type === 'bathroom').length,
 		beds: rooms.reduce((count, room) => count + (room.beds?.length || 0), 0)
 	}
 }
