@@ -165598,5 +165598,97 @@
     "createdAt": {
       "$date": "2025-12-05T12:00:00.000Z"
     }
+  },
+  {
+    "_id": {
+      "$oid": "410d66697b5201528030fce0"
+    },
+    "host": {
+      "_id": {
+        "$oid": "d4af532df52f9a2df7e8fb84"
+      },
+      "fullname": "Lucas Weber",
+      "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80"
+    },
+    "buyer": {
+      "_id": {
+        "$oid": "d8491edc75325e4827a322eb"
+      },
+      "fullname": "Lina Kovac",
+      "imgUrl": "https://images.unsplash.com/photo-1615464684446-95b73066d285?auto=format&fit=crop&w=1000&q=80"
+    },
+    "stay": {
+      "_id": {
+        "$oid": "078de0fba1fb3a995097f269"
+      },
+      "name": "Lucas’s Žižkov Apartment",
+      "imgUrl": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80",
+      "price": 1020,
+      "currency": "ILS",
+      "loc": {
+        "city": "Prague",
+        "country": "Czech Republic"
+      }
+    },
+    "checkIn": "2027-04-17",
+    "checkOut": "2027-04-20",
+    "status": "pending",
+    "guests": {
+      "adults": 2,
+      "children": 0,
+      "infants": 0,
+      "pets": 0
+    },
+    "totalPrice": 3060,
+    "currency": "ILS",
+    "createdAt": {
+      "$date": "2026-12-01T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "113744d91deb51110f93e5c0"
+    },
+    "host": {
+      "_id": {
+        "$oid": "d4af532df52f9a2df7e8fb84"
+      },
+      "fullname": "Lucas Weber",
+      "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80"
+    },
+    "buyer": {
+      "_id": {
+        "$oid": "c9b9f6c7775dbab750e9414c"
+      },
+      "fullname": "Karim Kim",
+      "imgUrl": "https://images.unsplash.com/photo-1738511980236-c670a95a3970?auto=format&fit=crop&w=1000&q=80"
+    },
+    "stay": {
+      "_id": {
+        "$oid": "5587a20e329b6cd05f78531f"
+      },
+      "name": "Lucas’s Ranelagh Loft",
+      "imgUrl": "https://images.unsplash.com/photo-1670912670848-5ca34fe2028f?auto=format&fit=crop&w=1000&q=80",
+      "price": 1010,
+      "currency": "ILS",
+      "loc": {
+        "city": "Dublin",
+        "country": "Ireland"
+      }
+    },
+    "checkIn": "2027-03-10",
+    "checkOut": "2027-03-13",
+    "status": "approved",
+    "guests": {
+      "adults": 2,
+      "children": 0,
+      "infants": 0,
+      "pets": 0
+    },
+    "totalPrice": 3030,
+    "currency": "ILS",
+    "createdAt": {
+      "$date": "2026-12-01T12:00:00.000Z"
+    }
   }
 ]

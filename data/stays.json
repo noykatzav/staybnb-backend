@@ -2129615,5 +2129615,192 @@
       }
     ],
     "avgRating": 3.84
+  },
+  {
+    "_id": {
+      "$oid": "078de0fba1fb3a995097f269"
+    },
+    "name": "Lucas’s Žižkov Apartment",
+    "type": "Apartment",
+    "imgUrls": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1613575831056-0acd5da8f085?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1702014862053-946a122b920d?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1773578978637-c9771e7a9913?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1000&q=80"
+    ],
+    "price": 1020,
+    "currency": "ILS",
+    "summary": "Settle into Lucas’s Žižkov Apartment in Prague, Czech Republic. Between local walks and time back inside, this apartment lets you keep a flexible schedule.\n\nThe property accommodates up to 6 guests. Its layout includes 2 bedrooms, 3 beds, and 2 bathrooms. The separate sleeping spaces make it easier for your group to spread out.\n\nUse the Wifi to keep in touch or plan the following day. Free parking helps if you are arriving by car. Self check-in makes your arrival more flexible.\n\nAfter a day around Prague, come back for a quiet evening in. The Žižkov setting puts the neighborhood within reach while giving you a comfortable place to recharge.",
+    "capacity": 6,
+    "blockedDates": [],
+    "bedrooms": 2,
+    "beds": 3,
+    "bathrooms": 2,
+    "rooms": [
+      {
+        "id": "ddb3e3",
+        "type": "bedroom",
+        "beds": 2
+      },
+      {
+        "id": "a770ad",
+        "type": "bedroom",
+        "beds": 1
+      },
+      {
+        "id": "e8846a",
+        "type": "bathroom"
+      },
+      {
+        "id": "9ddfd5",
+        "type": "bathroom"
+      }
+    ],
+    "amenities": [
+      "Wifi",
+      "Kitchen",
+      "Garden",
+      "Washer",
+      "Self check-in",
+      "Air conditioning",
+      "Free parking"
+    ],
+    "labels": [
+      "Design forward"
+    ],
+    "highlights": [
+      {
+        "id": "b66e65",
+        "icon": "users",
+        "title": "Room for 6",
+        "description": "The 2 bedrooms and 3 beds accommodate up to 6 guests."
+      },
+      {
+        "id": "144f1b",
+        "icon": "sparkles",
+        "title": "Washer",
+        "description": "Washer is available at this apartment during your stay.",
+        "requiredAmenity": "Washer"
+      },
+      {
+        "id": "6f74ee",
+        "icon": "wifi",
+        "title": "Wifi",
+        "description": "Wifi is available at this apartment during your stay.",
+        "requiredAmenity": "Wifi"
+      }
+    ],
+    "host": {
+      "_id": {
+        "$oid": "d4af532df52f9a2df7e8fb84"
+      },
+      "fullname": "Lucas Weber",
+      "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80",
+      "isSuperhost": false,
+      "hostingSince": "2023-05-18"
+    },
+    "loc": {
+      "country": "Czech Republic",
+      "countryCode": "CZ",
+      "city": "Prague",
+      "address": "201 Nerudova",
+      "lat": 50.06657,
+      "lng": 14.441991
+    },
+    "reviews": [],
+    "avgRating": null
+  },
+  {
+    "_id": {
+      "$oid": "5587a20e329b6cd05f78531f"
+    },
+    "name": "Lucas’s Ranelagh Loft",
+    "type": "Loft",
+    "imgUrls": [
+      "https://images.unsplash.com/photo-1670912670848-5ca34fe2028f?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1767706508383-097054618007?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1655893524877-cd2b9df26908?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1662379940109-1026a0dcfe95?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1677273423327-163d81aa9e68?auto=format&fit=crop&w=1000&q=80"
+    ],
+    "price": 1010,
+    "currency": "ILS",
+    "summary": "Make Lucas’s Ranelagh Loft your home base in Dublin, Ireland. This loft gives your trip room for both neighborhood outings and slower moments indoors.\n\nInside, you will find 1 bedroom, 2 beds, and 1 bathroom for a group of up to 4. The room arrangement offers a practical rhythm for mornings and evenings.\n\nThe garden gives you a little outdoor space to enjoy. Step out onto the balcony for a change of pace. Use the Wifi to keep in touch or plan the following day. Self check-in makes your arrival more flexible.\n\nWhether you are out exploring or taking the day slowly, this loft gives your group a convenient base in Ranelagh. Keep the schedule as full or as relaxed as you like.",
+    "capacity": 4,
+    "blockedDates": [
+      {
+        "checkIn": "2027-03-10",
+        "checkOut": "2027-03-13"
+      }
+    ],
+    "bedrooms": 1,
+    "beds": 2,
+    "bathrooms": 1,
+    "rooms": [
+      {
+        "id": "a641d9",
+        "type": "bedroom",
+        "beds": 2
+      },
+      {
+        "id": "8c5795",
+        "type": "bathroom"
+      }
+    ],
+    "amenities": [
+      "Wifi",
+      "Kitchen",
+      "Garden",
+      "Self check-in",
+      "Fireplace",
+      "Workspace",
+      "Hot tub",
+      "Balcony"
+    ],
+    "labels": [
+      "Great views"
+    ],
+    "highlights": [
+      {
+        "id": "ba7d3c",
+        "icon": "users",
+        "title": "Room for 4",
+        "description": "The 1 bedroom and 2 beds accommodate up to 4 guests."
+      },
+      {
+        "id": "3fa354",
+        "icon": "chef-hat",
+        "title": "Kitchen",
+        "description": "Kitchen is available at this loft during your stay.",
+        "requiredAmenity": "Kitchen"
+      },
+      {
+        "id": "1e6b06",
+        "icon": "mountain",
+        "title": "Workspace",
+        "description": "Workspace is available at this loft during your stay.",
+        "requiredAmenity": "Workspace"
+      }
+    ],
+    "host": {
+      "_id": {
+        "$oid": "d4af532df52f9a2df7e8fb84"
+      },
+      "fullname": "Lucas Weber",
+      "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80",
+      "isSuperhost": false,
+      "hostingSince": "2023-05-18"
+    },
+    "loc": {
+      "country": "Ireland",
+      "countryCode": "IE",
+      "city": "Dublin",
+      "address": "202 Ranelagh Road",
+      "lat": 53.355787,
+      "lng": -6.270315
+    },
+    "reviews": [],
+    "avgRating": null
   }
 ]

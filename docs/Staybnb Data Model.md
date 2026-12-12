@@ -149,7 +149,7 @@ The street address is stored in `stay.loc.address`.
 
 # User
 
-Users can book trips and host properties using the same account. `isAdmin` and the stored `password` field are retained. `isSuperhost` and `hostingSince` are added to the full user, and the host mini object copies those fields. The credential field is excluded from user profiles and mini users returned to the client; the password value below is only a placeholder.
+Users can book trips and host properties using the same account. `isAdmin` and the stored `password` field are retained. `isSuperhost` and `hostingSince` are added to the full user, and the host mini object copies those fields. The stored password is a bcrypt hash, excluded from user profiles and mini users returned to the client; the value below is only a placeholder.
 
 ```js
 {
