@@ -172,6 +172,7 @@ async function addStayReview(stayId, review) {
                 imgUrl: review.by.imgUrl,
 			},
 			createdAt: new Date(),
+			stayDuration: review.stayDuration,
 		}
 		
 
