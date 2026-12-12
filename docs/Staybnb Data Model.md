@@ -14,7 +14,7 @@ Mini objects are copies of selected fields from another document. Their `_id` is
 
 MongoDB document `_id` values use ObjectId in these examples. Embedded mini objects reuse those ObjectIds. Room and review `id` values are generated once with `makeId()` when the nested item is created, using its default length of six alphanumeric characters. The examples show generated values; room type is stored separately in `type`. Keep these IDs unchanged when editing or reordering items. Highlight `id` values remain semantic strings such as `capacity` and `pool`. ObjectId(...) and ISODate(...) below are MongoDB shell notation; JSON API responses normally serialize these values as strings.
 
-Check-in and check-out dates use YYYY-MM-DD strings. Event timestamps such as order and review `createdAt` use MongoDB Date. `hostingSince` uses a YYYY-MM-DD string. All monetary values in these examples are amounts in shekels, with `currency: 'ILS'`. `stayDuration` means a number of nights. The examples interpret `rating` as the average review score on a 1–5 scale; the no-review value still needs a decision.
+Check-in and check-out dates use YYYY-MM-DD strings. Event timestamps such as order and review `createdAt` use MongoDB Date. `hostingSince` uses a YYYY-MM-DD string. All monetary values in these examples are amounts in shekels, with `currency: 'ILS'`. `stayDuration` means a number of nights. Reviews use whole 1–5 stars. `avgRating` is their mean rounded to two decimals, or `null` when there are no reviews.
 
 # Stay
 
@@ -33,7 +33,7 @@ The full stay contains the listing description, photos, location, availability, 
     currency: 'ILS',
     summary: 'A comfortable duplex in Lisbon for up to four guests.',
     capacity: 4,
-    rating: 4.5,
+    avgRating: 4.5,
     blockedDates: [
         {
             checkIn: '2026-12-01',
@@ -137,7 +137,7 @@ The street address is stored in `stay.loc.address`.
 | imgUrls | Listing photo URLs |
 | price, currency | Nightly amount and currency code, ILS |
 | capacity | Maximum guest capacity |
-| rating | Aggregate review score; example uses the average of review rates |
+| avgRating | Aggregate review score, rounded to two decimals; null when unreviewed |
 | blockedDates | Unavailable checkIn/checkOut date ranges |
 | bedrooms, beds, bathrooms | Stored room and bed totals |
 | rooms | Detailed rooms: id, type, and beds for bedrooms |
@@ -314,7 +314,7 @@ Updates to rooms and stored room counts should happen together. New or edited re
 
 | Model | Changes |
 | - | - |
-| Stay | Add rooms, rating, currency; remove likedByUsers; add createdAt and stayDuration to each review; retain price, bedrooms, beds, bathrooms, and the host mini object |
+| Stay | Add rooms, avgRating, currency; remove likedByUsers; add createdAt and stayDuration to each review; retain price, bedrooms, beds, bathrooms, and the host mini object |
 | User | Add wishlist, trips, listings, isSuperhost, hostingSince; retain password, isAdmin, isHost, and score |
 | Order | Replace hostId with a host mini object; add currency and stay.currency and stay.loc; retain buyer and stay mini objects; use MongoDB Date for createdAt |
 | IDs | Use ObjectId for full document IDs and their copies in mini objects; retain string id values for embedded rooms, highlights, and reviews |
