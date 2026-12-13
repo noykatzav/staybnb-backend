@@ -18,6 +18,14 @@ export async function getStays(req, res) {
             pets: req.query.pets === 'true',
             checkIn: req.query.checkIn || '',
             checkOut: req.query.checkOut || '',
+            bounds: req.query.bounds
+                ? {
+                    north: +req.query.bounds.north,
+                    south: +req.query.bounds.south,
+                    east: +req.query.bounds.east,
+                    west: +req.query.bounds.west,
+                }
+                : null,
         }
 
 		const stays = await stayService.query(filterBy)

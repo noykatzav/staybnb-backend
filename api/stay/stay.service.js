@@ -279,6 +279,20 @@ function _buildCriteria(filterBy) {
 		}
 	}
 
+    if (filterBy.bounds) {
+        const { north, south, east, west } = filterBy.bounds
+
+        criteria['loc.lat'] = {
+            $gte: south,
+            $lte: north,
+        }
+
+        criteria['loc.lng'] = {
+            $gte: west,
+            $lte: east,
+        }
+    }
+
 	return criteria
 }
 
