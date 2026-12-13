@@ -15,6 +15,8 @@ import { setupSocketAPI } from './services/socket.service.js'
 import { setupAsyncLocalStorage } from './middlewares/setupAls.middleware.js'
 
 const app = express()
+app.set('query parser', 'extended')
+
 const server = http.createServer(app)
 
 // Express App Config
