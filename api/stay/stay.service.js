@@ -232,16 +232,24 @@ async function removeStayReview(stayId, reviewId) {
 	}
 }
 
-function _buildCriteria(filterBy) {
+export function _buildCriteria(filterBy) {
 	const criteria = {}
 
 	if (filterBy.txt) {
 		criteria.name = { $regex: filterBy.txt, $options: 'i' }
 	}
 
-	if (filterBy.maxPrice) {
-		criteria.price = { $lte: filterBy.maxPrice }
+	if (filterBy.minPrice || filterBy.maxPrice) {
+		criteria.price = {}
+		if (filterBy.minPrice) criteria.price.$gte = filterBy.minPrice
+		if (filterBy.maxPrice) criteria.price.$lte = filterBy.maxPrice
 	}
+
+	for (const key of ['bedrooms', 'beds', 'bathrooms']) {
+		if (filterBy[key]) criteria[key] = { $gte: filterBy[key] }
+	}
+
+	if (filterBy.label) criteria.labels = filterBy.label
 
 	if (filterBy.type) {
 		criteria.type = filterBy.type
@@ -264,9 +272,11 @@ function _buildCriteria(filterBy) {
 		criteria.capacity = { $gte: guestCount }
 	}
 
-	if (filterBy.pets) {
-		criteria.amenities = 'Pets allowed'
-	}
+	const amenities = [...new Set([
+		...(filterBy.amenities || []),
+		...(filterBy.pets ? ['Pets allowed'] : []),
+	])]
+	if (amenities.length) criteria.amenities = { $all: amenities }
 
 	if (filterBy.checkIn && filterBy.checkOut) {
 		criteria.blockedDates = {

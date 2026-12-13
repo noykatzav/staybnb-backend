@@ -1,11 +1,38 @@
 import { logger } from '../../services/logger.service.js'
 import { stayService } from './stay.service.js'
 
+
+export function parseStayAdvancedFilters(query) {
+    const filter = {}
+    for (const key of ['minPrice', 'maxPrice', 'bedrooms', 'beds', 'bathrooms']) {
+        const value = query[key]
+        if (value === undefined || value === '') {
+            filter[key] = 0
+            continue
+        }
+        if (typeof value !== 'string' || !value.trim()) throw new Error(`Invalid ${key}`)
+        const number = Number(value)
+        if (!Number.isFinite(number) || number < 0 || (key !== 'minPrice' && key !== 'maxPrice' && !Number.isSafeInteger(number))) {
+            throw new Error(`Invalid ${key}`)
+        }
+        filter[key] = number
+    }
+    if (filter.maxPrice && filter.minPrice > filter.maxPrice) throw new Error('Invalid price range')
+
+    const rawAmenities = query.amenities ?? query['amenities[]'] ?? []
+    const amenities = Array.isArray(rawAmenities) ? rawAmenities : [rawAmenities]
+    if (!amenities.every(value => typeof value === 'string' && value.trim())) throw new Error('Invalid amenities')
+    filter.amenities = [...new Set(amenities.map(value => value.trim()))]
+    if (query.label !== undefined && typeof query.label !== 'string') throw new Error('Invalid label')
+    filter.label = query.label?.trim() || ''
+    return filter
+}
+
 export async function getStays(req, res) {
 	try {
 		const filterBy = {
             txt: req.query.txt || '',
-            maxPrice: +req.query.maxPrice || 0,
+            ...parseStayAdvancedFilters(req.query),
             sortField: req.query.sortField || '',
             sortDir: +(req.query.sortDir || 1),
             pageIdx: req.query.pageIdx,
