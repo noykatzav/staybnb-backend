@@ -1,74 +1,69 @@
 import { logger } from '../../services/logger.service.js'
-import { socketService } from '../../services/socket.service.js'
-import { userService } from '../user/user.service.js'
-import { authService } from '../auth/auth.service.js'
 import { orderService } from './order.service.js'
 
 export async function getOrders(req, res) {
-	try {
-		const orders = await orderService.query(req.query)
-		res.send(orders)
-	} catch (err) {
-		logger.error('Cannot get orders', err)
-		res.status(400).send({ err: 'Failed to get orders' })
-	}
-}
+    try {
+        const filterBy = {
+            hostId: req.query.hostId || '',
+            buyerId: req.query.buyerId || '',
+        }
 
-export async function deleteOrder(req, res) {
-	var { loggedinUser } = req
-    const { id: orderId } = req.params
-    
-	try {
-		const deletedCount = await orderService.remove(orderId)
-		if (deletedCount === 1) {
-            socketService.broadcast({ type: 'order-removed', data: orderId, userId: loggedinUser._id })
-			res.send({ msg: 'Deleted successfully' })
-		} else {
-			res.status(400).send({ err: 'Cannot remove order' })
-		}
-	} catch (err) {
-		logger.error('Failed to delete order', err)
-		res.status(400).send({ err: 'Failed to delete order' })
-	}
+        const orders = await orderService.query(
+            filterBy,
+            req.loggedinUser
+        )
+
+        res.json(orders)
+    } catch (err) {
+        logger.error('Failed to get orders', err)
+        res.status(400).send({ err: 'Failed to get orders' })
+    }
 }
 
 export async function addOrder(req, res) {
-	var { loggedinUser } = req
+    try {
+        const addedOrder = await orderService.add(
+            req.body,
+            req.loggedinUser
+        )
 
-	try {
-		var order = req.body
-		order.buyer = loggedinUser._id
-		order = await orderService.add(order)
+        res.status(201).json(addedOrder)
+    } catch (err) {
+        logger.error('Failed to add order', err)
+        res.status(400).send({  err: err.message || 'Failed to add order', })
+    }
+}
 
-		// Give the user credit for adding a order
-		// var user = await userService.getById(order.byUserId)
-		// user.score += 10
+export async function updateOrderStatus(req, res) {
+    try {
+        const orderId = req.params.id
+        const status = req.body?.status
 
-		loggedinUser.score += 10
-		await userService.update(loggedinUser)
+        const updatedOrder = await orderService.updateStatus(
+            orderId,
+            status,
+            req.loggedinUser
+        )
 
-		// Update user score in login token as well
+        res.json(updatedOrder)
+    } catch (err) {
+         logger.error('Failed to update order status', err)
+        res.status(400).send({ err: err.message || 'Failed to update order status', })
+    }
+}
 
-		const loginToken = authService.getLoginToken(loggedinUser)
-		res.cookie('loginToken', loginToken)
+export async function deleteOrder(req, res) {
+    try {
+        const orderId = req.params.id
 
-		// prepare the updated order for sending out
+        await orderService.remove(
+            orderId,
+            req.loggedinUser
+        )
 
-		order.buyer = loggedinUser
-
-		delete order.aboutUser.givenOrders
-		delete order.aboutUserId
-		delete order.buyer
-
-		socketService.broadcast({ type: 'order-added', data: order, userId: loggedinUser._id })
-		socketService.emitToUser({ type: 'order-about-you', data: order, userId: order.buyer._id })
-
-		const fullUser = await userService.getById(loggedinUser._id)
-		socketService.emitTo({ type: 'user-updated', data: fullUser, label: fullUser._id })
-
-		res.send(order)
-	} catch (err) {
-		logger.error('Failed to add order', err)
-		res.status(400).send({ err: 'Failed to add order' })
-	}
+        res.json({ msg: 'Deleted successfully' })
+    } catch (err) {
+        logger.error('Failed to delete order', err)
+        res.status(400).send({err: err.message || 'Failed to delete order',})
+    }
 }
