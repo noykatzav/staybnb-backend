@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { BSON, MongoClient, ObjectId } from 'mongodb'
 
-import config from '../config/dev.js'
+import config from '../config/prod.js'
 
 const mode = process.argv[2]
 if (!['reset', 'update'].includes(mode)) throw new Error('Use db:reset or db:update')
