@@ -255,7 +255,21 @@ export function _buildCriteria(filterBy) {
 		criteria.type = filterBy.type
 	}
 
-	if (filterBy.destination) {
+	if (filterBy.bounds) {
+        const { north, south, east, west } = filterBy.bounds
+
+        criteria['loc.lat'] = {
+            $gte: south,
+            $lte: north,
+        }
+
+        criteria['loc.lng'] = {
+            $gte: west,
+            $lte: east,
+        }
+    }
+
+	if (filterBy.destination && !filterBy.bounds) {
 		criteria.$or = [
 			{ 'loc.city': { $regex: filterBy.destination, $options: 'i' } },
 			{ 'loc.country': { $regex: filterBy.destination, $options: 'i' } },
@@ -288,20 +302,6 @@ export function _buildCriteria(filterBy) {
 			},
 		}
 	}
-
-    if (filterBy.bounds) {
-        const { north, south, east, west } = filterBy.bounds
-
-        criteria['loc.lat'] = {
-            $gte: south,
-            $lte: north,
-        }
-
-        criteria['loc.lng'] = {
-            $gte: west,
-            $lte: east,
-        }
-    }
 
 	return criteria
 }
