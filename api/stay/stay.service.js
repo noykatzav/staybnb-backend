@@ -10,6 +10,7 @@ const PAGE_SIZE = 20
 export const stayService = {
 	remove,
 	query,
+	getPriceRange,
 	getById,
 	add,
 	update,
@@ -38,6 +39,17 @@ async function query(filterBy = { txt: '' }) {
 		logger.error('cannot find stays', err)
 		throw err
 	}
+}
+
+async function getPriceRange(filterBy = {}) {
+    const collection = await dbService.getCollection('stay')
+    const criteria = _buildCriteria(filterBy, { includePrice: false })
+    const [range] = await collection.aggregate([
+        { $match: { ...criteria, price: { $type: 'number' } } },
+        { $group: { _id: null, minPrice: { $min: '$price' }, maxPrice: { $max: '$price' } } },
+        { $project: { _id: 0, minPrice: 1, maxPrice: 1 } },
+    ]).toArray()
+    return range || { minPrice: null, maxPrice: null }
 }
 
 async function getById(stayId) {
@@ -233,15 +245,17 @@ async function removeStayReview(stayId, reviewId) {
 	}
 }
 
-function _buildCriteria(filterBy) {
+function _buildCriteria(filterBy, { includePrice = true } = {}) {
     const criteria = {}
 
     if (filterBy.txt) {
         criteria.name = { $regex: filterBy.txt, $options: 'i' }
     }
 
-    if (filterBy.maxPrice) {
-        criteria.price = { $lte: filterBy.maxPrice }
+    if (includePrice && (filterBy.minPrice || filterBy.maxPrice)) {
+        criteria.price = {}
+        if (filterBy.minPrice) criteria.price.$gte = filterBy.minPrice
+        if (filterBy.maxPrice) criteria.price.$lte = filterBy.maxPrice
     }
 
     if (filterBy.type) {
@@ -267,6 +281,19 @@ function _buildCriteria(filterBy) {
 
     if (filterBy.pets) {
         criteria.amenities = 'Pets allowed'
+    }
+
+    if (filterBy.amenities?.length) {
+        criteria.amenities = { $all: [...filterBy.amenities, ...(filterBy.pets ? ['Pets allowed'] : [])] }
+    }
+    if (filterBy.label) criteria.labels = filterBy.label
+    for (const field of ['bedrooms', 'beds', 'bathrooms']) {
+        if (filterBy[field]) criteria[field] = { $gte: filterBy[field] }
+    }
+    if (filterBy.bounds) {
+        const { north, south, east, west } = filterBy.bounds
+        criteria['loc.lat'] = { $gte: south, $lte: north }
+        criteria['loc.lng'] = { $gte: west, $lte: east }
     }
 
     if (filterBy.checkIn && filterBy.checkOut) {

@@ -2,31 +2,75 @@ import { logger } from '../../services/logger.service.js'
 import { stayService } from './stay.service.js'
 
 export async function getStays(req, res) {
-	try {
-		const filterBy = {
-            txt: req.query.txt || '',
-            maxPrice: +req.query.maxPrice || 0,
-            sortField: req.query.sortField || '',
-            sortDir: +(req.query.sortDir || 1),
-            pageIdx: req.query.pageIdx,
-            pageInfo: req.query.pageInfo === 'true',
-            hostId: req.query.hostId || '',
-            type: req.query.type || '',
-            destination: req.query.destination || '',
-            adults: +(req.query.adults || 0),
-            children: +(req.query.children || 0),
-            pets: req.query.pets === 'true',
-            checkIn: req.query.checkIn || '',
-            checkOut: req.query.checkOut || '',
-        }
-
-		const stays = await stayService.query(filterBy)
-		res.json(stays)
-	} catch (err) {
-		logger.error('Failed to get stays', err)
-		res.status(400).send({ err: 'Failed to get stays' })
-	}
+    try {
+        const filterBy = parseStayFilters(req.query)
+        const stays = await stayService.query(filterBy)
+        res.json(stays)
+    } catch (err) {
+        logger.error('Failed to get stays', err)
+        res.status(400).send({ err: 'Failed to get stays' })
+    }
 }
+
+export async function getPriceRange(req, res) {
+    try {
+        const filterBy = parseStayFilters(req.query, { ignoreControls: true })
+        res.json(await stayService.getPriceRange(filterBy))
+    } catch (err) {
+        logger.error('Failed to get price range', err)
+        res.status(400).send({ err: 'Failed to get price range' })
+    }
+}
+
+export function parseStayFilters(query, { ignoreControls = false } = {}) {
+    const number = (key, fallback = 0) => {
+        if (query[key] === undefined || query[key] === '') return fallback
+        const value = Number(query[key])
+        if (!Number.isFinite(value) || value < 0) throw new Error(`Invalid ${key}`)
+        return value
+    }
+    const integer = key => {
+        const value = number(key)
+        if (!Number.isInteger(value)) throw new Error(`Invalid ${key}`)
+        return value
+    }
+    const list = key => {
+        const raw = query[key] ?? query[`${key}[]`]
+        if (raw === undefined || raw === '') return []
+        const values = Array.isArray(raw) ? raw : String(raw).split(',')
+        if (!values.every(value => typeof value === 'string' && value.trim())) throw new Error(`Invalid ${key}`)
+        return values.map(value => value.trim())
+    }
+    const date = key => {
+        const value = query[key] || ''
+        if (value && (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value)))) throw new Error(`Invalid ${key}`)
+        return value
+    }
+    const checkIn = date('checkIn')
+    const checkOut = date('checkOut')
+    if (Boolean(checkIn) !== Boolean(checkOut) || (checkIn && checkIn >= checkOut)) throw new Error('Invalid dates')
+    const pets = query.pets === 'true' ? true : query.pets === 'false' || query.pets === undefined || query.pets === '' ? false : Number.isInteger(Number(query.pets)) && Number(query.pets) >= 0 ? Number(query.pets) > 0 : null
+    if (pets === null) throw new Error('Invalid pets')
+    let bounds = null
+    if (query.bounds !== undefined || ['north', 'south', 'east', 'west'].some(key => query[`bounds[${key}]`] !== undefined)) {
+        const raw = query.bounds !== undefined ? (typeof query.bounds === 'string' ? JSON.parse(query.bounds) : query.bounds) : Object.fromEntries(['north', 'south', 'east', 'west'].map(key => [key, query[`bounds[${key}]`]]))
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid bounds')
+        bounds = Object.fromEntries(['north', 'south', 'east', 'west'].map(key => [key, Number(raw[key])]))
+        if (Object.values(bounds).some(value => !Number.isFinite(value)) || bounds.north < bounds.south || bounds.north > 90 || bounds.south < -90 || bounds.east > 180 || bounds.west < -180 || bounds.east < bounds.west) throw new Error('Invalid bounds')
+    }
+    return {
+        txt: query.txt || '',
+        minPrice: ignoreControls ? 0 : number('minPrice'), maxPrice: ignoreControls ? 0 : number('maxPrice'),
+        sortField: ignoreControls ? '' : query.sortField || '', sortDir: ignoreControls ? 1 : Number(query.sortDir || 1),
+        pageIdx: ignoreControls ? 0 : integer('pageIdx'), pageInfo: !ignoreControls && query.pageInfo === 'true',
+        hostId: query.hostId || '', type: query.type || '', destination: query.destination || '',
+        adults: integer('adults'), children: integer('children'), pets,
+        checkIn, checkOut, bounds,
+        label: query.label || '', amenities: list('amenities'),
+        bedrooms: integer('bedrooms'), beds: integer('beds'), bathrooms: integer('bathrooms'),
+    }
+}
+
 
 export async function getStayById(req, res) {
 	try {
