@@ -56,6 +56,18 @@ export async function updateOrderStatus(req, res) {
             req.loggedinUser
         )
 
+        if (updatedOrder.status === 'approved') {
+            try {
+                await socketService.emitToUser({
+                    type: 'order-approved',
+                    data: updatedOrder,
+                    userId: updatedOrder.buyer._id,
+                })
+            } catch (err) {
+                logger.error('Failed to notify the buyer about an approved order', err)
+            }
+        }
+
         res.json(updatedOrder)
     } catch (err) {
          logger.error('Failed to update order status', err)
