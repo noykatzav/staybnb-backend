@@ -1,5 +1,7 @@
 import { logger } from '../../services/logger.service.js'
 import { orderService } from './order.service.js'
+import { socketService } from '../../services/socket.service.js'
+
 
 export async function getOrders(req, res) {
     try {
@@ -26,6 +28,15 @@ export async function addOrder(req, res) {
             req.body,
             req.loggedinUser
         )
+        try {
+            await socketService.emitToUser({
+                type: 'new-order-created',
+                data: addedOrder,
+                userId: addedOrder.host._id,
+            })
+        } catch (err) {
+            logger.error('Failed to notify the host about a new order', err)
+        }
 
         res.status(201).json(addedOrder)
     } catch (err) {

@@ -53,14 +53,15 @@ function emitTo({ type, data, label }) {
 
 async function emitToUser({ type, data, userId }) {
     userId = userId.toString()
-    const socket = await _getUserSocket(userId)
+    const sockets = (await _getAllSockets()).filter(socket => socket.userId === userId)
 
-    if (socket) {
-        logger.info(`Emiting event: ${type} to user: ${userId} socket [id: ${socket.id}]`)
-        socket.emit(type, data)
-    }else {
+    if (sockets.length) {
+        sockets.forEach(socket => {
+            logger.info(`Emitting event: ${type} to user: ${userId} socket [id: ${socket.id}]`)
+            socket.emit(type, data)
+        })
+    } else {
         logger.info(`No active socket for user: ${userId}`)
-        // _printSockets()
     }
 }
 
