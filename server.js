@@ -4,6 +4,8 @@ import path from 'path'
 import cors from 'cors'
 import express from 'express'
 import cookieParser from 'cookie-parser'
+import axios from 'axios'
+import cron from 'node-cron'
 
 import { authRoutes } from './api/auth/auth.routes.js'
 import { userRoutes } from './api/user/user.routes.js'
@@ -43,6 +45,20 @@ app.use('/api/user', userRoutes)
 app.use('/api/order', orderRoutes)
 app.use('/api/stay', stayRoutes)
 app.use('/api/upload', uploadRoutes)
+
+app.get('/wake-up', (req, res) => {
+    console.log('Service is awake and working')
+    res.send('Service is awake and working')
+})
+
+cron.schedule('*/13 * * * *', async () => {
+    try {
+        console.log('Wake-up task running')
+        await axios.get('https://staybnb-backend-t1tb.onrender.com/wake-up')
+    } catch (error) {
+        console.error('Error during wake-up task:', error)
+    }
+})
 
 setupSocketAPI(server)
 
