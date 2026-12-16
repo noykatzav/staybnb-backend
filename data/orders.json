@@ -75077,10 +75077,10 @@
     },
     "host": {
       "_id": {
-        "$oid": "4d00f4a08dd08eaed5044876"
+        "$oid": "25d7b910ccf874c010272a7c"
       },
-      "fullname": "Ari Cohen",
-      "imgUrl": "https://images.unsplash.com/photo-1614204424926-196a80bf0be8?auto=format&fit=crop&w=1000&q=80"
+      "fullname": "Deby Henen",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png"
     },
     "buyer": {
       "_id": {
@@ -121169,10 +121169,10 @@
     },
     "host": {
       "_id": {
-        "$oid": "d01003cb6d738409d41694eb"
+        "$oid": "25d7b910ccf874c010272a7c"
       },
-      "fullname": "Jules Weber",
-      "imgUrl": "https://images.unsplash.com/photo-1541112324160-e8a425b58dac?auto=format&fit=crop&w=1000&q=80"
+      "fullname": "Deby Henen",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png"
     },
     "buyer": {
       "_id": {
@@ -165689,6 +165689,328 @@
     "currency": "ILS",
     "createdAt": {
       "$date": "2026-12-01T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "a18f293726bbeee4f7447f52"
+    },
+    "host": {
+      "_id": {
+        "$oid": "e2b6f5a7be8105a801e3c496"
+      },
+      "fullname": "Lina Nasser",
+      "imgUrl": "https://images.unsplash.com/photo-1614204424926-196a80bf0be8?auto=format&fit=crop&w=1000&q=80"
+    },
+    "buyer": {
+      "_id": {
+        "$oid": "9d45124e7b2ad67a4ded64cd"
+      },
+      "fullname": "Ariana Shuster",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/uatogcsymypgdhsyfxya.png"
+    },
+    "stay": {
+      "_id": {
+        "$oid": "286ab83a8a799cbe294525e2"
+      },
+      "name": "Sunny Eixample Villa 65",
+      "imgUrl": "https://images.unsplash.com/photo-1613553474179-e1eda3ea5734?auto=format&fit=crop&w=1000&q=80",
+      "price": 1350,
+      "currency": "ILS",
+      "loc": {
+        "city": "Barcelona",
+        "country": "Spain"
+      }
+    },
+    "checkIn": "2026-06-11",
+    "checkOut": "2026-06-14",
+    "guests": {
+      "adults": 1,
+      "children": 0,
+      "infants": 0,
+      "pets": 0
+    },
+    "totalPrice": 4050,
+    "currency": "ILS",
+    "status": "approved",
+    "createdAt": {
+      "$date": "2026-05-04T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "741e7cad4cdbcb5db26ec452"
+    },
+    "host": {
+      "_id": {
+        "$oid": "d41d5c8276f9e8756a640bc9"
+      },
+      "fullname": "Ari Kapoor",
+      "imgUrl": "https://images.unsplash.com/photo-1558507652-2d9626c4e67a?auto=format&fit=crop&w=1000&q=80"
+    },
+    "buyer": {
+      "_id": {
+        "$oid": "9d45124e7b2ad67a4ded64cd"
+      },
+      "fullname": "Ariana Shuster",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/uatogcsymypgdhsyfxya.png"
+    },
+    "stay": {
+      "_id": {
+        "$oid": "6280f86cea389e8d6a3ee59d"
+      },
+      "name": "Warm Montmartre Hotel suite 10",
+      "imgUrl": "https://images.unsplash.com/photo-1611971263023-105938ce12ed?auto=format&fit=crop&w=1000&q=80",
+      "price": 820,
+      "currency": "ILS",
+      "loc": {
+        "city": "Paris",
+        "country": "France"
+      }
+    },
+    "checkIn": "2026-09-21",
+    "checkOut": "2026-09-25",
+    "guests": {
+      "adults": 1,
+      "children": 0,
+      "infants": 0,
+      "pets": 0
+    },
+    "totalPrice": 3280,
+    "currency": "ILS",
+    "status": "approved",
+    "createdAt": {
+      "$date": "2026-08-12T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "dcb520aa8bc2609880fa542c"
+    },
+    "host": {
+      "_id": {
+        "$oid": "25d7b910ccf874c010272a7c"
+      },
+      "fullname": "Deby Henen",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png"
+    },
+    "buyer": {
+      "_id": {
+        "$oid": "9d45124e7b2ad67a4ded64cd"
+      },
+      "fullname": "Ariana Shuster",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/uatogcsymypgdhsyfxya.png"
+    },
+    "stay": {
+      "_id": {
+        "$oid": "192dffb1e3a14a076852dfbd"
+      },
+      "name": "Sunny Camden Apartment 144",
+      "imgUrl": "https://images.unsplash.com/photo-1675279200694-8529c73b1fd0?auto=format&fit=crop&w=1000&q=80",
+      "price": 720,
+      "currency": "ILS",
+      "loc": {
+        "city": "London",
+        "country": "United Kingdom"
+      }
+    },
+    "checkIn": "2026-04-13",
+    "checkOut": "2026-04-16",
+    "guests": {
+      "adults": 2,
+      "children": 0,
+      "infants": 0,
+      "pets": 0
+    },
+    "totalPrice": 2160,
+    "currency": "ILS",
+    "status": "approved",
+    "createdAt": {
+      "$date": "2026-03-15T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "d8e35d416c0cf19c600abd41"
+    },
+    "host": {
+      "_id": {
+        "$oid": "25d7b910ccf874c010272a7c"
+      },
+      "fullname": "Deby Henen",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png"
+    },
+    "buyer": {
+      "_id": {
+        "$oid": "d4af532df52f9a2df7e8fb84"
+      },
+      "fullname": "Lucas Weber",
+      "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80"
+    },
+    "stay": {
+      "_id": {
+        "$oid": "0ab52a87c1dc76b983af072d"
+      },
+      "name": "Airy Shoreditch Apartment 113",
+      "imgUrl": "https://images.unsplash.com/photo-1589834390005-5d4fb9bf3d32?auto=format&fit=crop&w=1000&q=80",
+      "price": 560,
+      "currency": "ILS",
+      "loc": {
+        "city": "London",
+        "country": "United Kingdom"
+      }
+    },
+    "checkIn": "2026-05-07",
+    "checkOut": "2026-05-10",
+    "guests": {
+      "adults": 2,
+      "children": 0,
+      "infants": 0,
+      "pets": 0
+    },
+    "totalPrice": 1680,
+    "currency": "ILS",
+    "status": "approved",
+    "createdAt": {
+      "$date": "2026-04-08T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "62957c02fd95dabb63a20421"
+    },
+    "host": {
+      "_id": {
+        "$oid": "25d7b910ccf874c010272a7c"
+      },
+      "fullname": "Deby Henen",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png"
+    },
+    "buyer": {
+      "_id": {
+        "$oid": "4d00f4a08dd08eaed5044876"
+      },
+      "fullname": "Ari Cohen",
+      "imgUrl": "https://images.unsplash.com/photo-1614204424926-196a80bf0be8?auto=format&fit=crop&w=1000&q=80"
+    },
+    "stay": {
+      "_id": {
+        "$oid": "192dffb1e3a14a076852dfbd"
+      },
+      "name": "Sunny Camden Apartment 144",
+      "imgUrl": "https://images.unsplash.com/photo-1675279200694-8529c73b1fd0?auto=format&fit=crop&w=1000&q=80",
+      "price": 720,
+      "currency": "ILS",
+      "loc": {
+        "city": "London",
+        "country": "United Kingdom"
+      }
+    },
+    "checkIn": "2026-07-11",
+    "checkOut": "2026-07-15",
+    "guests": {
+      "adults": 2,
+      "children": 0,
+      "infants": 0,
+      "pets": 0
+    },
+    "totalPrice": 2880,
+    "currency": "ILS",
+    "status": "approved",
+    "createdAt": {
+      "$date": "2026-06-04T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "82e2f763c6169b363c493fe2"
+    },
+    "host": {
+      "_id": {
+        "$oid": "25d7b910ccf874c010272a7c"
+      },
+      "fullname": "Deby Henen",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png"
+    },
+    "buyer": {
+      "_id": {
+        "$oid": "6a9db26925b0e463afed5962"
+      },
+      "fullname": "Maya Singh",
+      "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80"
+    },
+    "stay": {
+      "_id": {
+        "$oid": "0ab52a87c1dc76b983af072d"
+      },
+      "name": "Airy Shoreditch Apartment 113",
+      "imgUrl": "https://images.unsplash.com/photo-1589834390005-5d4fb9bf3d32?auto=format&fit=crop&w=1000&q=80",
+      "price": 560,
+      "currency": "ILS",
+      "loc": {
+        "city": "London",
+        "country": "United Kingdom"
+      }
+    },
+    "checkIn": "2026-09-03",
+    "checkOut": "2026-09-07",
+    "guests": {
+      "adults": 2,
+      "children": 0,
+      "infants": 0,
+      "pets": 0
+    },
+    "totalPrice": 2240,
+    "currency": "ILS",
+    "status": "approved",
+    "createdAt": {
+      "$date": "2026-08-01T12:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "bcb75b3123f28aa08917ef7f"
+    },
+    "host": {
+      "_id": {
+        "$oid": "25d7b910ccf874c010272a7c"
+      },
+      "fullname": "Deby Henen",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png"
+    },
+    "buyer": {
+      "_id": {
+        "$oid": "8b0af4fe5c9c461ecd146c62"
+      },
+      "fullname": "Noa Mansour",
+      "imgUrl": "https://images.unsplash.com/photo-1506863530036-1efeddceb993?auto=format&fit=crop&w=1000&q=80"
+    },
+    "stay": {
+      "_id": {
+        "$oid": "192dffb1e3a14a076852dfbd"
+      },
+      "name": "Sunny Camden Apartment 144",
+      "imgUrl": "https://images.unsplash.com/photo-1675279200694-8529c73b1fd0?auto=format&fit=crop&w=1000&q=80",
+      "price": 720,
+      "currency": "ILS",
+      "loc": {
+        "city": "London",
+        "country": "United Kingdom"
+      }
+    },
+    "checkIn": "2026-11-02",
+    "checkOut": "2026-11-06",
+    "guests": {
+      "adults": 2,
+      "children": 0,
+      "infants": 0,
+      "pets": 0
+    },
+    "totalPrice": 2880,
+    "currency": "ILS",
+    "status": "approved",
+    "createdAt": {
+      "$date": "2026-10-05T12:00:00.000Z"
     }
   }
 ]

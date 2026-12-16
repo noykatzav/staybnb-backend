@@ -17,6 +17,29 @@ export async function login(req, res) {
 	}
 }
 
+export async function loginDemo(req, res) {
+    try {
+        const user = await authService.loginDemo()
+        const loginToken = authService.getLoginToken(user)
+        res.cookie('loginToken', loginToken, { sameSite: 'None', secure: true })
+        res.json(user)
+    } catch (err) {
+        logger.error('Failed to log in demo user ' + err)
+        res.status(503).send({ err: 'Demo login unavailable' })
+    }
+}
+
+export async function me(req, res) {
+    try {
+        const user = await authService.getCurrentUser(req.loggedinUser._id)
+        if (!user) return res.status(401).send({ err: 'Not authenticated' })
+        res.json(user)
+    } catch (err) {
+        logger.error('Failed to load current user ' + err)
+        res.status(401).send({ err: 'Not authenticated' })
+    }
+}
+
 export async function signup(req, res) {
 	try {
 		const credentials = req.body

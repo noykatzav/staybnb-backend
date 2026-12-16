@@ -3425,6 +3425,10 @@
       {
         "checkIn": "2026-03-01",
         "checkOut": "2026-03-04"
+      },
+      {
+        "checkIn": "2026-06-11",
+        "checkOut": "2026-06-14"
       }
     ],
     "bedrooms": 4,
@@ -21370,6 +21374,14 @@
       {
         "checkIn": "2026-03-06",
         "checkOut": "2026-03-11"
+      },
+      {
+        "checkIn": "2026-05-07",
+        "checkOut": "2026-05-10"
+      },
+      {
+        "checkIn": "2026-09-03",
+        "checkOut": "2026-09-07"
       }
     ],
     "bedrooms": 4,
@@ -21437,12 +21449,12 @@
     ],
     "host": {
       "_id": {
-        "$oid": "d01003cb6d738409d41694eb"
+        "$oid": "25d7b910ccf874c010272a7c"
       },
-      "fullname": "Jules Weber",
-      "imgUrl": "https://images.unsplash.com/photo-1541112324160-e8a425b58dac?auto=format&fit=crop&w=1000&q=80",
+      "fullname": "Deby Henen",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png",
       "isSuperhost": false,
-      "hostingSince": "2025-04-14"
+      "hostingSince": "2025-01-01"
     },
     "loc": {
       "country": "United Kingdom",
@@ -41633,6 +41645,10 @@
       {
         "checkIn": "2026-01-07",
         "checkOut": "2026-01-12"
+      },
+      {
+        "checkIn": "2026-09-21",
+        "checkOut": "2026-09-25"
       }
     ],
     "bedrooms": 3,
@@ -1929976,6 +1929992,18 @@
       {
         "checkIn": "2026-01-08",
         "checkOut": "2026-01-10"
+      },
+      {
+        "checkIn": "2026-04-13",
+        "checkOut": "2026-04-16"
+      },
+      {
+        "checkIn": "2026-07-11",
+        "checkOut": "2026-07-15"
+      },
+      {
+        "checkIn": "2026-11-02",
+        "checkOut": "2026-11-06"
       }
     ],
     "bedrooms": 2,
@@ -1930037,12 +1930065,12 @@
     ],
     "host": {
       "_id": {
-        "$oid": "4d00f4a08dd08eaed5044876"
+        "$oid": "25d7b910ccf874c010272a7c"
       },
-      "fullname": "Ari Cohen",
-      "imgUrl": "https://images.unsplash.com/photo-1614204424926-196a80bf0be8?auto=format&fit=crop&w=1000&q=80",
-      "isSuperhost": true,
-      "hostingSince": "2019-01-01"
+      "fullname": "Deby Henen",
+      "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png",
+      "isSuperhost": false,
+      "hostingSince": "2025-01-01"
     },
     "loc": {
       "country": "United Kingdom",

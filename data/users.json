@@ -55489,6 +55489,29 @@
         "totalPrice": 6900,
         "currency": "ILS",
         "status": "approved"
+      },
+      {
+        "_id": {
+          "$oid": "bcb75b3123f28aa08917ef7f"
+        },
+        "stay": {
+          "_id": {
+            "$oid": "192dffb1e3a14a076852dfbd"
+          },
+          "name": "Sunny Camden Apartment 144",
+          "imgUrl": "https://images.unsplash.com/photo-1675279200694-8529c73b1fd0?auto=format&fit=crop&w=1000&q=80",
+          "price": 720,
+          "currency": "ILS",
+          "loc": {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        },
+        "checkIn": "2026-11-02",
+        "checkOut": "2026-11-06",
+        "totalPrice": 2880,
+        "currency": "ILS",
+        "status": "approved"
       }
     ],
     "listings": [
@@ -86782,6 +86805,29 @@
         "totalPrice": 2920,
         "currency": "ILS",
         "status": "approved"
+      },
+      {
+        "_id": {
+          "$oid": "82e2f763c6169b363c493fe2"
+        },
+        "stay": {
+          "_id": {
+            "$oid": "0ab52a87c1dc76b983af072d"
+          },
+          "name": "Airy Shoreditch Apartment 113",
+          "imgUrl": "https://images.unsplash.com/photo-1589834390005-5d4fb9bf3d32?auto=format&fit=crop&w=1000&q=80",
+          "price": 560,
+          "currency": "ILS",
+          "loc": {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        },
+        "checkIn": "2026-09-03",
+        "checkOut": "2026-09-07",
+        "totalPrice": 2240,
+        "currency": "ILS",
+        "status": "approved"
       }
     ],
     "listings": [
@@ -104364,19 +104410,6 @@
         "loc": {
           "city": "Sydney",
           "country": "Australia"
-        }
-      },
-      {
-        "_id": {
-          "$oid": "0ab52a87c1dc76b983af072d"
-        },
-        "name": "Airy Shoreditch Apartment 113",
-        "imgUrl": "https://images.unsplash.com/photo-1589834390005-5d4fb9bf3d32?auto=format&fit=crop&w=1000&q=80",
-        "price": 560,
-        "currency": "ILS",
-        "loc": {
-          "city": "London",
-          "country": "United Kingdom"
         }
       },
       {
@@ -172829,6 +172862,29 @@
         "totalPrice": 6600,
         "currency": "ILS",
         "status": "approved"
+      },
+      {
+        "_id": {
+          "$oid": "62957c02fd95dabb63a20421"
+        },
+        "stay": {
+          "_id": {
+            "$oid": "192dffb1e3a14a076852dfbd"
+          },
+          "name": "Sunny Camden Apartment 144",
+          "imgUrl": "https://images.unsplash.com/photo-1675279200694-8529c73b1fd0?auto=format&fit=crop&w=1000&q=80",
+          "price": 720,
+          "currency": "ILS",
+          "loc": {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        },
+        "checkIn": "2026-07-11",
+        "checkOut": "2026-07-15",
+        "totalPrice": 2880,
+        "currency": "ILS",
+        "status": "approved"
       }
     ],
     "listings": [
@@ -172908,19 +172964,6 @@
         "loc": {
           "city": "Santorini",
           "country": "Greece"
-        }
-      },
-      {
-        "_id": {
-          "$oid": "192dffb1e3a14a076852dfbd"
-        },
-        "name": "Sunny Camden Apartment 144",
-        "imgUrl": "https://images.unsplash.com/photo-1675279200694-8529c73b1fd0?auto=format&fit=crop&w=1000&q=80",
-        "price": 720,
-        "currency": "ILS",
-        "loc": {
-          "city": "London",
-          "country": "United Kingdom"
         }
       }
     ]
@@ -208785,7 +208828,31 @@
     "hostingSince": "2023-05-18",
     "score": 10000,
     "wishlist": [],
-    "trips": [],
+    "trips": [
+      {
+        "_id": {
+          "$oid": "d8e35d416c0cf19c600abd41"
+        },
+        "stay": {
+          "_id": {
+            "$oid": "0ab52a87c1dc76b983af072d"
+          },
+          "name": "Airy Shoreditch Apartment 113",
+          "imgUrl": "https://images.unsplash.com/photo-1589834390005-5d4fb9bf3d32?auto=format&fit=crop&w=1000&q=80",
+          "price": 560,
+          "currency": "ILS",
+          "loc": {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        },
+        "checkIn": "2026-05-07",
+        "checkOut": "2026-05-10",
+        "totalPrice": 1680,
+        "currency": "ILS",
+        "status": "approved"
+      }
+    ],
     "listings": [
       {
         "_id": {
@@ -208811,6 +208878,137 @@
         "loc": {
           "city": "Dublin",
           "country": "Ireland"
+        }
+      }
+    ]
+  },
+  {
+    "_id": {
+      "$oid": "9d45124e7b2ad67a4ded64cd"
+    },
+    "username": "ariana.shuster@staybnb-demo.test",
+    "password": "$2b$10$wsaxrvc6WZ2A29UGwlm2vuEA51BuFdxLw4uroY.RVWGwrK6FD08pa",
+    "fullname": "Ariana Shuster",
+    "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/uatogcsymypgdhsyfxya.png",
+    "isHost": false,
+    "isAdmin": false,
+    "isSuperhost": false,
+    "hostingSince": null,
+    "score": 0,
+    "wishlist": [],
+    "trips": [
+      {
+        "_id": {
+          "$oid": "a18f293726bbeee4f7447f52"
+        },
+        "stay": {
+          "_id": {
+            "$oid": "286ab83a8a799cbe294525e2"
+          },
+          "name": "Sunny Eixample Villa 65",
+          "imgUrl": "https://images.unsplash.com/photo-1613553474179-e1eda3ea5734?auto=format&fit=crop&w=1000&q=80",
+          "price": 1350,
+          "currency": "ILS",
+          "loc": {
+            "city": "Barcelona",
+            "country": "Spain"
+          }
+        },
+        "checkIn": "2026-06-11",
+        "checkOut": "2026-06-14",
+        "totalPrice": 4050,
+        "currency": "ILS",
+        "status": "approved"
+      },
+      {
+        "_id": {
+          "$oid": "741e7cad4cdbcb5db26ec452"
+        },
+        "stay": {
+          "_id": {
+            "$oid": "6280f86cea389e8d6a3ee59d"
+          },
+          "name": "Warm Montmartre Hotel suite 10",
+          "imgUrl": "https://images.unsplash.com/photo-1611971263023-105938ce12ed?auto=format&fit=crop&w=1000&q=80",
+          "price": 820,
+          "currency": "ILS",
+          "loc": {
+            "city": "Paris",
+            "country": "France"
+          }
+        },
+        "checkIn": "2026-09-21",
+        "checkOut": "2026-09-25",
+        "totalPrice": 3280,
+        "currency": "ILS",
+        "status": "approved"
+      },
+      {
+        "_id": {
+          "$oid": "dcb520aa8bc2609880fa542c"
+        },
+        "stay": {
+          "_id": {
+            "$oid": "192dffb1e3a14a076852dfbd"
+          },
+          "name": "Sunny Camden Apartment 144",
+          "imgUrl": "https://images.unsplash.com/photo-1675279200694-8529c73b1fd0?auto=format&fit=crop&w=1000&q=80",
+          "price": 720,
+          "currency": "ILS",
+          "loc": {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        },
+        "checkIn": "2026-04-13",
+        "checkOut": "2026-04-16",
+        "totalPrice": 2160,
+        "currency": "ILS",
+        "status": "approved"
+      }
+    ],
+    "listings": []
+  },
+  {
+    "_id": {
+      "$oid": "25d7b910ccf874c010272a7c"
+    },
+    "username": "deby.henen@staybnb-demo.test",
+    "password": "$2b$10$QORPC7oYuQ1pAJQI5b9y6eJpeI9alo75F2nL46cBldcge/DhxwtFe",
+    "fullname": "Deby Henen",
+    "imgUrl": "https://res.cloudinary.com/wzren01u/image/upload/v1797444311/ho4gxee0froq7rgjxv2p.png",
+    "isHost": true,
+    "isAdmin": false,
+    "isSuperhost": false,
+    "hostingSince": "2025-01-01",
+    "score": 0,
+    "wishlist": [],
+    "trips": [],
+    "listings": [
+      {
+        "_id": {
+          "$oid": "192dffb1e3a14a076852dfbd"
+        },
+        "name": "Sunny Camden Apartment 144",
+        "imgUrl": "https://images.unsplash.com/photo-1675279200694-8529c73b1fd0?auto=format&fit=crop&w=1000&q=80",
+        "price": 720,
+        "currency": "ILS",
+        "loc": {
+          "city": "London",
+          "country": "United Kingdom"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "0ab52a87c1dc76b983af072d"
+        },
+        "name": "Airy Shoreditch Apartment 113",
+        "imgUrl": "https://images.unsplash.com/photo-1589834390005-5d4fb9bf3d32?auto=format&fit=crop&w=1000&q=80",
+        "price": 560,
+        "currency": "ILS",
+        "loc": {
+          "city": "London",
+          "country": "United Kingdom"
         }
       }
     ]

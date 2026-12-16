@@ -3,12 +3,16 @@ import bcrypt from 'bcrypt'
 
 import { userService } from '../user/user.service.js'
 import { logger } from '../../services/logger.service.js'
+import { dbService } from '../../services/db.service.js'
+import { ObjectId } from 'mongodb'
 
 const cryptr = new Cryptr(process.env.SECRET || 'Secret-Puk-1234')
 
 export const authService = {
 	signup,
 	login,
+	loginDemo,
+	getCurrentUser,
 	getLoginToken,
 	validateToken,
 }
@@ -25,6 +29,26 @@ async function login(username, password) {
 	delete user.password
 	user._id = user._id.toString()
 	return user
+}
+
+async function loginDemo() {
+    const collection = await dbService.getCollection('user')
+    const [user] = await collection.aggregate([
+        { $match: { username: /@staybnb-demo\.test$/, isAdmin: false, password: /^\$2/ } },
+        { $sample: { size: 1 } },
+    ]).toArray()
+    if (!user) throw new Error('No demo users available')
+    delete user.password
+    user._id = user._id.toString()
+    return user
+}
+
+async function getCurrentUser(userId) {
+    if (!ObjectId.isValid(userId)) return null
+    const collection = await dbService.getCollection('user')
+    const user = await collection.findOne({ _id: new ObjectId(userId) }, { projection: { password: 0 } })
+    if (user) user._id = user._id.toString()
+    return user
 }
 
 async function signup({ username, password, fullname, imgUrl, isAdmin }) {
