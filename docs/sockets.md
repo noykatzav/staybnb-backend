@@ -1,19 +1,4 @@
-//Backend - socket service
-async function emitToUser({ type, data, userId }) {
-    userId = userId.toString()
-    const sockets = (await _getAllSockets()).filter(socket => socket.userId === userId)
-
-    if (sockets.length) {
-        sockets.forEach(socket => {
-            logger.info(`Emitting event: ${type} to user: ${userId} socket [id: ${socket.id}]`)
-            socket.emit(type, data)
-        })
-    } else {
-        logger.info(`No active socket for user: ${userId}`)
-    }
-}
-
-//Backend - order controller
+Backend - order controller
 export async function updateOrderStatus(req, res) {
     try {
         const orderId = req.params.id
@@ -44,7 +29,22 @@ export async function updateOrderStatus(req, res) {
     }
 }
 
+Backend - socket service
+async function emitToUser({ type, data, userId }) {
+    userId = userId.toString()
+    const sockets = (await _getAllSockets()).filter(socket => socket.userId === userId)
 
+    if (sockets.length) {
+        sockets.forEach(socket => {
+            logger.info(`Emitting event: ${type} to user: ${userId} socket [id: ${socket.id}]`)
+            socket.emit(type, data)
+        })
+    } else {
+        logger.info(`No active socket for user: ${userId}`)
+    }
+}
+
+Frontend
 export function RootCmp() {
     const userId = useSelector(storeState => storeState.userModule.user?._id)
     const navigate = useNavigate()
